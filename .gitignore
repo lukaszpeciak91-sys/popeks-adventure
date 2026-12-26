@@ -1,0 +1,16 @@
+# Local dependencies and build output
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+# Private source references (never commit)
+private/
