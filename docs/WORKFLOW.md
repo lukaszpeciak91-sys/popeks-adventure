@@ -3,10 +3,19 @@
 ## Lean stages
 1. Agree on minimal gameplay and visuals; mark unanswered decisions.
 2. Confirm stack and static output strategy.
-3. Build one complete graybox MVP only after approval; use canonical asset IDs and functional fallbacks, including missing music. Refine hero/dumbbell in parallel without blocking the prototype.
+3. Build the MVP in the approved increments below. Use canonical asset IDs and functional fallbacks.
 4. Validate touch, jump feel, orientation, fullscreen, save/Continue and audio on physical phones.
 5. Produce original assets and a handful of authored stages sharing mechanics; add bonus stages and personal touches.
 6. Balance and test; approve publication separately. Finish well before birthday.
+
+## MVP roadmap
+
+| PR | Scope |
+|---|---|
+| PR01 — Foundation & Game Shell | Menu, options, save/Continue, fullscreen, orientation, lifecycle, assets and audio foundations, and a placeholder level entry. |
+| PR02 — Core Platforming | Movement, multitouch controls, jumping, physics, collision geometry, player animation, camera, parallax and graybox level. |
+| PR03 — Combat & Survival | Weapon pickup, throwing, enemy behavior, damage, energy, collectibles, procedural gameplay SFX, defeat, checkpoints and level completion. |
+| PR04 — Asset Integration & MVP Polish | Approved hero and dumbbell assets, animation validation, physical device testing, gameplay tuning and regression fixes. |
 
 ## Roles
 Owner: creative/product approvals, reference assets, phone tests, release permission.

@@ -4,7 +4,7 @@
 
 A small, original retro side-scrolling platformer made as a birthday gift. Classic console-style running, jumping, throwing dumbbells and collecting party supplies, with an original world, characters and assets.
 
-**Status:** design / project foundation. MVP contract and asset folders planned; no playable build or published site yet. Birthday: 27 January 2027; aim to complete well before the date.
+**Status:** MVP-PR01 application shell. See [Progress](docs/PROGRESS.md) for validation and physical-device acceptance.
 
 ## Start here
 - [AGENTS.md](AGENTS.md) — agent and repository rules.
@@ -15,6 +15,18 @@ A small, original retro side-scrolling platformer made as a birthday gift. Class
 - [Progress](docs/PROGRESS.md) — current status and next action.
 - [Workflow](docs/WORKFLOW.md) — lightweight production and validation.
 
-First MVP: menu, options, Continue, fullscreen/rotate guard and one test platforming level with procedural SFX and graphics fallbacks. See the asset contract for drop-in paths.
+## Local development
+
+Use Node.js 20.19+ or 22.12+.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run preview
+```
+
+The build produces static files in `dist/`. The MVP roadmap is in [Workflow](docs/WORKFLOW.md).
 
 Mobile-first landscape browser game; desktop support is secondary. Keep production small, free where practical, and focused on fun. No custom GitHub Actions or deployment at this stage.
