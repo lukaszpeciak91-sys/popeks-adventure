@@ -10,13 +10,23 @@ Status legend: APPROVED = user explicitly accepted; WORKING = agreed direction o
 | D004 | APPROVED | Stable collision geometry separate from artwork; inherit prior hitbox principles. |
 | D005 | APPROVED | Dumbbell attack, Super Kelton transformation, time-draining energy, steak and Harnaś game pickups. |
 | D006 | APPROVED | Classic platforming-style bonus stages, not bespoke minigames. |
-| D007 | WORKING | 16-bit-inspired pixel art; eight unique hero poses initially with room for twelve. |
+| D007 | WORKING | 16-bit-inspired pixel art; visual direction; final art scale and palette remain provisional. |
 | D008 | WORKING | Reuse Justimania motion and Kłusoczłek parallax/input lessons; adapt to new mechanics. |
 | D009 | WORKING | Party supply quest and five candidate biomes; content not locked. |
 | D010 | WORKING | Phaser 3 + Arcade Physics + Vite; GitHub Pages primary candidate, here.now fallback; no deployment yet. |
 | D011 | APPROVED | Public repository created by owner. |
 | D012 | WORKING | No custom Actions at foundation; local build/test preferred due to account allowance history. |
-| D013 | OPEN | Final controls, physics tuning, damage/lives, stage progression, persistence and art dimensions. |
-| D014 | OPEN | Hosting/deployment validation, player-facing language, final content and audio. |
+| D013 | OPEN | Final controls, physics tuning, damage/lives, stage progression, save granularity and art dimensions. |
+| D014 | OPEN | Hosting/deployment validation, player-facing language, final content and music delivery optimization. |
+
+| D015 | APPROVED | Exactly nine hero poses on a 3 x 3 sheet; separate dumbbell image. Final sheet not yet approved. |
+| D016 | APPROVED | MVP: one test platforming level with one basic mob; movement/jump/throw, core collision, pickups/energy and restart. Missing artwork uses functional placeholders. |
+| D017 | APPROVED | Main menu: New Game, Continue, Fullscreen, Options; independent SFX and music volume. Fullscreen control not on play HUD. |
+| D018 | APPROVED | Continue survives ordinary reload/browser restart; landscape guard, fullscreen and best-effort automatic landscape lock, with manual rotation fallback. |
+| D019 | APPROVED | Basic SFX generated in code; owner supplies music later. Stable asset folders and filenames; PNG starting format. |
+| D020 | WORKING | WAV initial music format; evaluate compressed delivery only if download size warrants it. LocalStorage, versioned checkpoint/resume save and separate settings proposed implementation. |
+| D021 | WORKING | Runtime asset contract and reserved slots in ASSET_CONTRACT; 64 x 64 hero frame is a working size; final sheet and exact dimensions pending. |
+| D022 | WORKING | Level 01 residential Chełmiec-inspired route to a shop; platforming-first layered environment, quieter backgrounds, original hybrid visual direction (concept C with B readability recommended, not locked). School, church, rainy riverside and winter candidates; branching and mount mechanics open. |
+| D023 | WORKING | MVP touch layout left/right + jump/attack; one patrol mob; checkpoint restart rather than full world snapshot. Fullscreen in pause options optional; no fullscreen HUD button. |
 
 No numeric gameplay constants, asset dimensions, level orders or hosting are final until approved. Repository docs are the source of truth; tracker is for work status.

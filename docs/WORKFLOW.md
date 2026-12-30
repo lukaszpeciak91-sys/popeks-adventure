@@ -3,8 +3,8 @@
 ## Lean stages
 1. Agree on minimal gameplay and visuals; mark unanswered decisions.
 2. Confirm stack and static output strategy.
-3. Build one ugly complete vertical slice only after approval.
-4. Validate touch, jump feel, orientation and lifecycle on physical phones.
+3. Build one complete graybox MVP only after approval; use canonical asset IDs and functional fallbacks, including missing music. Refine hero/dumbbell in parallel without blocking the prototype.
+4. Validate touch, jump feel, orientation, fullscreen, save/Continue and audio on physical phones.
 5. Produce original assets and a handful of authored stages sharing mechanics; add bonus stages and personal touches.
 6. Balance and test; approve publication separately. Finish well before birthday.
 
@@ -18,7 +18,7 @@ Other tools: choose the lowest-cost appropriate option, with paid jobs explicitl
 Goal / deliverable / scope / constraints / validation / stop condition. Keep increments coherent. Avoid unnecessary PR churn and CI runs; use local focused tests and builds first. For substantive changes, review diffs and record verification. Prefer draft PRs for reviewable implementation; owner decides merge. Documentation-only initial bootstrap can be on main in an empty repository.
 
 ## Tracker plan (not created)
-One Google Sheets workbook if approved, tabs: DASHBOARD, TASKS, ASSETS, LEVELS, AUDIO. Track IDs, status, owner, dependencies, approved asset path and evidence as relevant. Use repo docs for decisions/contracts; do not duplicate them in the tracker.
+One Google Sheets workbook if approved (not a prerequisite for the MVP), tabs: DASHBOARD, TASKS, ASSETS, LEVELS, AUDIO. Track IDs, status, owner, dependencies, approved asset path and evidence as relevant. Use repo docs for decisions/contracts; do not duplicate them in the tracker.
 
 ## Read prior lessons
 [Simple Browser Game Cookbook](https://github.com/lukaszpeciak91-sys/justimania-mountain-edition/blob/main/docs/SIMPLE_BROWSER_GAME_COOKBOOK.md) and [Browser Game Lessons](https://github.com/lukaszpeciak91-sys/justimania-mountain-edition/blob/main/docs/BROWSER_GAME_LESSONS.md). Reuse only relevant proven practices: simple UI, proper device validation, non-critical media loading, minimal architecture.

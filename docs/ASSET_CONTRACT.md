@@ -1,23 +1,34 @@
 # Asset contract
 
-Status: provisional until the owner approves a master sprite and tests a graybox. Do not produce final sheets at unconfirmed dimensions.
+The runtime paths and stable IDs below are the MVP integration contract. Creative approval of actual artwork and numeric dimensions is separate. All files are currently MISSING in the repository; folder markers are not assets.
 
-## Naming and paths
-Use lowercase kebab-case English identifiers, stable IDs and descriptive role names. Candidate runtime layout (create only when needed):
-- public/assets/player/popek-sheet.png
-- public/assets/player/super-kelton-sheet.png
-- public/assets/enemies/<enemy-id>-sheet.png
-- public/assets/items/<item-id>.png
-- public/assets/projectiles/dumbbell.png
-- public/assets/tilesets/<biome-id>-tiles.png
-- public/assets/backgrounds/<biome-id>-<sky|far|mid|near>.png
-- public/assets/ui/<role>.png
-- public/assets/audio/<role>.<chosen-format>
-Use a relative/base-aware asset path at runtime. No private source photos or unapproved assets in public repo. Preserve approved originals; request permission for binary changes.
+## Formats and paths
+- PNG (lossless, alpha where needed) for pixel-art sprites, tiles and backgrounds. Nearest-neighbor rendering; no JPEG or lossy WebP. Lossless WebP may be considered later for large backgrounds only if measured savings warrant it; do not convert approved originals without permission.
+- WAV for owner-supplied original/authorized music initially. Measure total download size before release; a compressed distribution format is a later decision if necessary. Basic SFX are procedural Web Audio, not WAV files.
+- Lowercase kebab-case English names, stable IDs, no spaces, version suffixes, accents or uppercase. Drafts and original reference photos stay in ignored private/ or asset-work/; approved runtime exports alone go in public/assets/. Do not ignore PNG or WAV globally.
+- Resolve URLs relative to the app base (including a Pages project subpath). One central asset catalog in the implementation (path, type, optional frame dimensions/animations, anchor, fallback); no scattered filenames or runtime directory scanning. Replacing an approved export at its canonical path must not require changing gameplay logic. Changes to sheet geometry require explicit catalog update and validation.
 
-## Hero sheet candidate
-64 x 64 per frame, 4 columns x 3 rows, 256 x 192 PNG with transparent background. All frames face right; mirror at runtime. Shared baseline and body registration, consistent scale and palette. Reserve blank slots; do not animate them.
-| Frame | Pose |
+## Reserved MVP slots (all MISSING)
+| ID | Runtime path | Role / fallback |
+|---|---|---|
+| player-popek | public/assets/player/popek-sheet.png | Nine poses; generated player shape with identical gameplay body |
+| projectile-dumbbell | public/assets/projectiles/dumbbell.png | Single transparent sprite; procedural dumbbell |
+| enemy-test | public/assets/enemies/test-mob-sheet.png | Basic test mob; colored shape, no final species chosen |
+| item-steak | public/assets/items/steak.png | Energy pickup; colored icon |
+| item-harnas | public/assets/items/harnas.png | Energy pickup; colored icon |
+| terrain-test | public/assets/tilesets/test-tiles.png | Optional graybox skin; drawn blocks |
+| background-test-sky | public/assets/backgrounds/test-sky.png | Optional; flat sky |
+| background-test-far | public/assets/backgrounds/test-far.png | Optional; drawn distant silhouettes |
+| background-test-mid | public/assets/backgrounds/test-mid.png | Optional; drawn midground |
+| background-test-near | public/assets/backgrounds/test-near.png | Optional; drawn foreground |
+| music-menu | public/assets/audio/music/menu.wav | Optional; silence |
+| music-test | public/assets/audio/music/test.wav | Optional; silence |
+
+Menus/HUD/control labels and basic effects use code initially; no UI images required. A missing, corrupt or incompatible image must select a readable fallback without breaking startup or game state; log the asset ID once in development, not per frame. Validate sheet dimensions before registering animations. Missing music never blocks play. Fallbacks use the same origin, collision bodies, movement, timing, hit and pickup logic as real art. Development smoke test both with an empty assets directory and with supplied approved files.
+
+## Hero sheet
+APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. WORKING dimension: 64 x 64 per frame, 192 x 192 total; confirm before final export. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
+| Index | Pose |
 |---:|---|
 | 0 | idle |
 | 1 | run-1 |
@@ -27,9 +38,12 @@ Use a relative/base-aware asset path at runtime. No private source photos or una
 | 5 | jump-down |
 | 6 | throw |
 | 7 | hurt |
-| 8–11 | reserved |
-Super Kelton candidate: same frame order and anchor. Death can use runtime motion/effects; airborne throw may reuse frame 6. Run animation 8–12 FPS candidate, validate on device.
-Do not depend on AI to align a grid precisely. Approve master sprite, generate/review individual poses, then assemble an exact grid only with author approval. Check alpha, frame bounds, feet baseline, body consistency, silhouette and unintended pixel blur. Hitbox never derives from opaque sprite bounds.
+| 8 | defeat |
+Air throw may reuse frame 6; run 8–12 FPS candidate. Do not rely on AI for exact grid alignment: review alpha, bounds, baseline, identity and crisp pixels before approval. Hitbox never derives from opaque sprite bounds. Hero draft exists outside repo, not a finished production sheet.
 
-## Enemies and world
-Basic enemies 2–3 frames, stronger ~4, boss 4–6 (flexible by behavior). Size and frame count declared per asset; no universal forced boss size. Item and projectile usually one frame; effects may be procedural. Terrain tile size and layer repeating/crossfade strategy depend on graybox and biome art. Each asset should record ID, path, frame grid, anchor, role, required/optional and approval status in the production tracker. No optional media blocks boot.
+## Later assets (reserved conventions, not MVP deliverables)
+- player/super-kelton-sheet.png, original transformed hero; attack pose is a rush strike, not a dumbbell throw. Exact variant frames TBD.
+- enemies/<enemy-id>-sheet.png, mounts/<mount-id>-sheet.png (riding architecture TBD), items/<item-id>.png, projectiles/<projectile-id>.png.
+- tilesets/<level-id>-tiles.png, backgrounds/<level-id>-<sky|far|mid|near>.png, ui/<role>.png, audio/music/<level-id>.wav. Use stable IDs such as level-01; distinct reusable assets may use semantic IDs.
+- Basic enemies 2–3 frames candidate; stronger ~4, boss 4–6; declare dimensions/anchor individually. Terrain 16 x 16 candidate; parallax layers can repeat or use authored segments. Do not force dimensions before graybox tests.
+- Tracker status: MISSING / DRAFT / APPROVED / INTEGRATED / VERIFIED. Track IDs, paths, frame grid/anchor, required/optional and approval; no separate duplicated catalog of filenames in scene code.

@@ -14,3 +14,6 @@ Thumbs.db
 .idea/
 # Private source references (never commit)
 private/
+# Private asset drafts, source art and export working copies
+asset-work/
+# Runtime PNG/WAV in public/assets are intentionally tracked.

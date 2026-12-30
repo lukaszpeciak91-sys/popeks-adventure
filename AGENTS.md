@@ -12,6 +12,7 @@ Start with docs/PROGRESS.md and docs/DECISIONS.md. Read the relevant design, tec
 - Prefer the simplest sufficient approach; reuse validated solutions from prior NEPAHU projects instead of redesigning indiscriminately.
 - No backend, unnecessary frameworks, generated scaffolding or speculative architecture.
 - Do not create/enable GitHub Actions, publish, deploy, invoke paid generation, change repository visibility, or add paid services without explicit approval.
+- Follow ASSET_CONTRACT.md canonical IDs/paths; keep placeholders procedural, gameplay independent of asset loading, and never require optional music. Do not commit drafts or references from private/ or asset-work/.
 - Never alter existing user-owned art/audio binaries (including resizing, conversion, optimization or replacement) without authorization. Use placeholders only in an approved prototype.
 - Original characters, artwork, music, level layouts and world; inspiration from retro genres is not permission to copy game assets or melodies.
 - Public repository: do not commit personal anecdotes identifying third parties, private photos, secrets, tokens or unapproved reference material.
