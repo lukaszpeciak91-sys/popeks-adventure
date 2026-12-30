@@ -15,7 +15,7 @@
 ## MVP-PR01 — Foundation & Game Shell
 
 - Implemented the Phaser/Vite shell, native menu and options, placeholder level entry, persistent local saves and settings, browser lifecycle, fullscreen/rotation fallback, asset catalog and optional audio.
-- Recorded the approved gameplay rules and the four-PR MVP roadmap. Await owner audit of PR01 before starting PR02.
+- Recorded the approved gameplay rules and the four-PR MVP roadmap. PR01 became the base for PR02.
 - The player-facing shell uses temporary English copy. Final language, hosting, checkpoint granularity, artwork and gameplay tuning remain OPEN. The 480 × 270 logical viewport remains WORKING.
 
 ## PR01 validation
@@ -28,7 +28,21 @@
 ## Physical-device acceptance (Android Chrome and iPhone Safari)
 
 - Open in normal browser mode and check menu targets, sliders, viewport fit and safe areas with browser chrome visible.
-- Rotate during menu, Options and the placeholder level. Check the portrait guard, landscape recovery and progress preservation.
+- Rotate during menu, Options and play. Check the portrait guard, landscape recovery and progress preservation.
 - Enter and exit fullscreen where available. Check best-effort landscape lock and manual rotation where fullscreen or lock is denied or unavailable.
 - Background and foreground the tab, switch apps, lock and unlock the device, and use back/forward. Check screen preservation and audio pause/recovery.
 - Create a save and change both volumes. Reload and close/reopen the browser, then verify Continue and both volume values. Check the procedural UI sound and, when an authorized WAV is supplied, independent music volume, looping and track switching.
+
+## MVP-PR02 — Core Platforming
+
+- Replaced the placeholder with a scrolling graybox route. The test level has raised landings, gaps, an end marker and an entry reset after falling.
+- Added independent touch controls and desktop arrows/Space. Hold Jump for full height; Attack is reserved. Interruption clears held controls and requires Resume in play.
+- The existing 256 × 256 hero PNG supplies idle, run, rising and falling poses. The body stays independent of the sprite, with a procedural fallback for missing or incompatible art. The existing 64 × 64 dumbbell PNG is reserved for PR03.
+
+- Local validation: all six foundation tests passed; the Vite production build passed with the existing Phaser bundle-size advisory. Physical-device acceptance is pending.
+
+### Owner acceptance
+
+- On Android Chrome and iPhone Safari, check steering and braking, simultaneous direction and jump, jump release, stable landings and return to entry after a fall.
+- Cross the gaps and reach the end marker. Check camera following, parallax and bounds while moving both ways.
+- Rotate or background the app while holding a control. Verify that play stays paused until Resume and no old input carries through. Check Back to Menu and Continue.

@@ -11,10 +11,11 @@ export function observeLifecycle({ area, onChange, win = window, doc = document,
   const options = { signal: listeners.signal };
   let pageHidden = false;
 
-  function sync() {
+  function sync(event) {
     const portrait = win.innerHeight > win.innerWidth;
     onChange({
       portrait,
+      rotated: event?.type === 'orientationchange',
       active: !portrait && !doc.hidden && !pageHidden && doc.hasFocus(),
       fullscreen: doc.fullscreenElement,
       size: fitViewport(area.clientWidth, area.clientHeight),
