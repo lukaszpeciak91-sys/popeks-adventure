@@ -11,7 +11,7 @@ Candidate biomes: residential street to shop, rainy riverside vegetation, school
 
 ## Production targets (provisional)
 - Logical viewport 480 x 270, 16:9; actual layout depends on phone tests.
-- Hero sheet export is 256 × 256 px (APPROVED). Frame dimensions and padding are OPEN. Visible hero height around 40–48 px and 16 × 16 terrain tiles are WORKING targets.
+- Player (including Super Kelton) and enemy sheet exports are transparent PNG, 256 × 256 px (APPROVED). Frame dimensions and padding are OPEN. Visible hero height around 40–48 px and 16 × 16 terrain tiles are WORKING targets.
 - Exactly 9 hero poses in a 3 x 3 grid (approved count/layout); 2–3 frames for basic enemies, 4 for stronger ones, 4–6 bosses; tune as needed.
 - Transparent PNG sprite assets, nearest-neighbor scaling, separate projectiles and effects.
 - 2–4 parallax layers where useful, simple authored terrain.
