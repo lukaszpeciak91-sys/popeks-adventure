@@ -49,9 +49,9 @@
 
 ## MVP-PR03 — Combat & Survival
 
-- Added dumbbell pickups and throws (ATTACK or X), a patrol mob, weapon loss and contact protection, active-play energy drain, and steak and Harnaś pickups. The food PNG slots were empty during implementation. Both items use procedural graphics and load from their canonical paths when supplied.
+- Added dumbbell pickups and throws (ATTACK or X), a patrol mob, weapon loss and contact protection, active-play energy drain, and steak and Harnaś pickups. Both owner-supplied 64 × 64 RGBA food PNGs now load through the canonical catalog IDs. Procedural graphics remain available when either file is missing.
 - The midpoint extends the PR01 save format. Restart and Continue spawn at the latest checkpoint with full energy, no weapon, and a nearby dumbbell. Falling, lethal contact, or zero energy triggers defeat. The end marker completes the run. Both terminal screens offer Restart and Back to Menu.
-- Local validation: `npm test` and `npm run build` passed. Vite reported the existing Phaser bundle-size advisory.
+- Audit: audio initialization and playback failures are contained, including when a browser rejects an operation synchronously. Local validation passed for the existing tests, production build, focused audio fault checks, canonical loader registration, pickup texture selection, and byte-for-byte copies of both food PNGs in the build. Vite reported the existing Phaser bundle-size advisory. Browser and physical-device acceptance remain pending.
 
 ### Owner acceptance
 
