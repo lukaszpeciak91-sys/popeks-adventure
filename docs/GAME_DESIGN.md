@@ -3,9 +3,16 @@
 ## Concept
 Popek's Adventure is an original, humorous horizontal side-scrolling platformer with the pace and simplicity of classic console games. The adult hero Popuś must gather supplies for a party in a fantastical world full of creatures. A short polished adventure matters more than content volume.
 
+## Approved gameplay rules
+
+- Four mobile controls (LEFT, RIGHT, JUMP, ATTACK). Movement is manual and touch actions can be held simultaneously.
+- The player starts unarmed. A dumbbell pickup unlocks unlimited throwing.
+- Taking damage while armed removes the weapon and grants temporary invulnerability. Taking damage while unarmed causes defeat.
+- Energy decreases over time and depletion causes defeat. Steak and Harnaś pickups restore energy.
+- Future power-ups and mounts follow Adventure Island-inspired principles.
+- The 256 × 256 px hero PNG sheet contains exactly nine poses in a 3 × 3 grid. The dumbbell is a separate sprite.
+
 ## Established direction
-- Manual running and jumping, throwable dumbbells as the primary weapon.
-- Time-draining energy bar that creates forward momentum; in-game steak and Harnaś pickups restore it.
 - Special transformation called Super Kelton, triggered by a fictionalized mass-gainer pickup (Mutant Mass is a candidate). Original transformation design, not an existing anime character.
 - Colorful fantastical enemies; no need to make every enemy a personal reference.
 - Short classic-style bonus stages built on the core platforming/collecting mechanics, not bespoke minigames.
@@ -17,17 +24,16 @@ Candidate environments: residential street to a shop (first introduction); rainy
 Candidate enemy patterns: patrol, hop, charge, fly, ranged attack. Prefer reuse of behavior with new original art rather than bespoke code for each creature.
 
 ## Open gameplay decisions
-- Manual run versus any auto-run assist; directional backtracking, camera behavior.
-- Exact touch layout; jumping and attack combination; tap/hold behavior and attack cadence.
-- Damage, lives, energy depletion, recovery, checkpoint and restart semantics.
-- Weapon pickup/unlimited ammo proposal; transformation duration and abilities.
-- Stage count/length, bonus trigger, scoring, progression and end screen.
-- Difficulty and exact checkpoint/save granularity; persistent Continue itself is approved.
+
+- OPEN: directional backtracking, camera behavior, exact touch layout, tap/hold behavior and attack cadence.
+- OPEN: invulnerability duration, energy drain and recovery values, defeat presentation and restart semantics.
+- OPEN: transformation duration and abilities, mount mechanics, stage count/length, bonus trigger, scoring and progression.
+- OPEN: difficulty and checkpoint granularity beyond the PR01 entry save.
 
 ## First playable MVP (approved scope, mechanics tuning open)
 - Main menu, New Game, Continue, Fullscreen and Options (independent SFX/music volume). Existing progress is not silently discarded.
 - One authored test level with flat ground, a few platforms/gaps, camera scroll, energy pickups, one basic mob, dumbbell projectile, player hurt/defeat and a finish/restart route. Use placeholders until approved exports are integrated.
-- Test touch and keyboard movement, jumping and attacking together, collision, damage, pickups, energy drain and pause/resume. Exact damage, lives, pacing, controls and checkpoint rules remain open; see technical design for proposed first-pass defaults.
+- Test touch and keyboard movement, jumping and attacking together, collision, damage, pickups, energy drain and pause/resume. Exact timing, pacing, touch layout and checkpoint rules remain open.
 - Fullscreen/rotate handling and durable local Continue are part of MVP, not post-release extras. No final level art, boss, mounts, transformation, bonus stage, nonlinear map or soundtrack required for the first test.
 
 ## Scope

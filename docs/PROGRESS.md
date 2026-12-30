@@ -12,19 +12,23 @@
 - Asset contract revised to nine poses, stable PNG paths, optional WAV music, procedural fallbacks. Reserved runtime folders scaffolded; no binary assets or game code.
 - No playable build or device tests yet. Implementation requires explicit approval; hosting remains undecided.
 
-## Next
-1. Confirm minimal gameplay defaults (controls, damage/energy/restart), checkpoint semantics, stack and working viewport; approve one implementation task.
-2. Finalize hero sheet and dumbbell export in parallel with graybox planning; neither blocks placeholder testing. Tracker optional, not a prerequisite to first test.
-3. Implement and locally validate MVP (menu, storage, orientation, procedural audio, test level and asset fallbacks) after approval.
-4. Test on real Android and iPhone, integrate hero/dumbbell and tune gameplay; then produce remaining art and levels.
-5. Confirm Pages vs here.now, balance, final QA and release only after approval.
+## MVP-PR01 — Foundation & Game Shell
 
-## Blockers / risks
-- Multitouch and jump feel are untested for this game.
-- Art identity/frame consistency and final resolution not proven.
-- Hosting limits/account deployment behavior not confirmed.
-- Scope creep: avoid adding unique systems for every joke or level.
-- Public repo: avoid exposing private personal details or restricted assets.
+- Implemented the Phaser/Vite shell, native menu and options, placeholder level entry, persistent local saves and settings, browser lifecycle, fullscreen/rotation fallback, asset catalog and optional audio.
+- Recorded the approved gameplay rules and the four-PR MVP roadmap. Await owner audit of PR01 before starting PR02.
+- The player-facing shell uses temporary English copy. Final language, hosting, checkpoint granularity, artwork and gameplay tuning remain OPEN. The 480 × 270 logical viewport remains WORKING.
 
-## Evidence
-Documentation-only foundation. No source/logic or physical-device PASS claimed.
+## PR01 validation
+
+- Automated: `npm test` and `node --test --test-isolation=none` passed (six cases). Covered save/settings, invalid data, blocked storage and failed writes, viewport fit, lifecycle transitions and listener cleanup, and fullscreen/orientation API fallback.
+- Production: `npm run build` passed. Vite reported its large-chunk advisory for the roughly 336 kB gzip Phaser bundle.
+- Browser smoke: headless desktop Chromium served the build from `/popeks-adventure/` with zero production PNG/WAV files. Verified startup, navigation, disabled Continue, reload and browser reopen with a persistent profile, cancel/confirm overwrite, independent saved volumes, malformed and blocked storage, portrait/landscape resizing in place, fullscreen entry/exit and rejected fullscreen. Both optional WAVs resolved under the project subpath and their absence allowed continued use.
+- Physical device testing remains pending. With an approved WAV present, playback, looping and track switching also remain pending.
+
+## Physical-device acceptance (Android Chrome and iPhone Safari)
+
+- Open in normal browser mode and check menu targets, sliders, viewport fit and safe areas with browser chrome visible.
+- Rotate during menu, Options and the placeholder level. Check the portrait guard, landscape recovery and progress preservation.
+- Enter and exit fullscreen where available. Check best-effort landscape lock and manual rotation where fullscreen or lock is denied or unavailable.
+- Background and foreground the tab, switch apps, lock and unlock the device, and use back/forward. Check screen preservation and audio pause/recovery.
+- Create a save and change both volumes. Reload and close/reopen the browser, then verify Continue and both volume values. Check the procedural UI sound and, when an authorized WAV is supplied, independent music volume, looping and track switching.
