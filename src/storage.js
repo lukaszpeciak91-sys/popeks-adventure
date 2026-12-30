@@ -1,4 +1,4 @@
-import { levelEntry } from './config.js';
+import { checkpointId, levelEntry } from './config.js';
 
 const keys = {
   save: 'popeks-adventure:save:v1',
@@ -39,7 +39,8 @@ export function createStorage(getStorage = () => window.localStorage) {
     readSave: () => read(keys.save, value =>
       value?.version === levelEntry.version &&
       value.levelId === levelEntry.levelId &&
-      value.checkpointId === levelEntry.checkpointId),
+      [levelEntry.checkpointId, checkpointId].includes(value.checkpointId)),
+    saveCheckpoint: () => write(keys.save, { ...levelEntry, checkpointId }),
     saveEntry: () => write(keys.save, levelEntry),
     readSettings() {
       const result = read(keys.settings, value =>

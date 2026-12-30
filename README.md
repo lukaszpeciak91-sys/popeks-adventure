@@ -4,7 +4,7 @@
 
 A small, original retro side-scrolling platformer made as a birthday gift. Classic console-style running, jumping, throwing dumbbells and collecting party supplies, with an original world, characters and assets.
 
-**Status:** MVP-PR01 application shell. See [Progress](docs/PROGRESS.md) for validation and physical-device acceptance.
+**Status:** MVP-PR03 combat and survival graybox. See [Progress](docs/PROGRESS.md) for validation and physical-device acceptance.
 
 ## Start here
 - [AGENTS.md](AGENTS.md) — agent and repository rules.

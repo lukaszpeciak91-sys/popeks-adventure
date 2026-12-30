@@ -1,5 +1,16 @@
 import { assetUrl } from './assets.js';
 
+const effects = {
+  click: [420, 180, 0.075, 'triangle'],
+  jump: [160, 560, 0.12, 'triangle'],
+  throw: [320, 95, 0.13, 'sawtooth'],
+  hit: [105, 50, 0.11, 'square'],
+  pickup: [380, 830, 0.17, 'sine'],
+  hurt: [240, 66, 0.23, 'triangle'],
+  defeat: [150, 42, 0.42, 'triangle'],
+  finish: [265, 980, 0.38, 'triangle'],
+};
+
 export function createAudio(initialVolumes) {
   let volumes = initialVolumes;
   let active = false;
@@ -71,28 +82,32 @@ export function createAudio(initialVolumes) {
         const resumed = context.resume();
         syncMusic();
         void resumed.catch(() => {});
-        if (volumes.sfx === 0) return;
-        tone?.stop();
-        const oscillator = context.createOscillator();
-        const envelope = context.createGain();
-        const now = context.currentTime;
-        oscillator.type = 'triangle';
-        oscillator.frequency.setValueAtTime(420, now);
-        oscillator.frequency.exponentialRampToValueAtTime(180, now + 0.075);
-        envelope.gain.setValueAtTime(0.16, now);
-        envelope.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
-        oscillator.connect(envelope).connect(sfxGain);
-        oscillator.onended = () => {
-          oscillator.disconnect();
-          envelope.disconnect();
-          if (tone === oscillator) tone = undefined;
-        };
-        tone = oscillator;
-        tone.start(now);
-        tone.stop(now + 0.075);
+        this.play('click');
       } catch {
         // Audio availability does not affect navigation.
       }
+    },
+    play(name) {
+      if (!active || !context || (context.state !== 'running' && name !== 'click') || volumes.sfx === 0) return;
+      const [start, end, duration, type] = effects[name];
+      tone?.stop();
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      const now = context.currentTime;
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(start, now);
+      oscillator.frequency.exponentialRampToValueAtTime(end, now + duration);
+      envelope.gain.setValueAtTime(0.16, now);
+      envelope.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      oscillator.connect(envelope).connect(sfxGain);
+      oscillator.onended = () => {
+        oscillator.disconnect();
+        envelope.disconnect();
+        if (tone === oscillator) tone = undefined;
+      };
+      tone = oscillator;
+      oscillator.start(now);
+      oscillator.stop(now + duration);
     },
     destroy() {
       this.setActive(false);

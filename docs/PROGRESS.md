@@ -46,3 +46,15 @@
 - On Android Chrome and iPhone Safari, check steering and braking, simultaneous direction and jump, jump release, stable landings and return to entry after a fall.
 - Cross the gaps and reach the end marker. Check camera following, parallax and bounds while moving both ways.
 - Rotate or background the app while holding a control. Verify that play stays paused until Resume and no old input carries through. Check Back to Menu and Continue.
+
+## MVP-PR03 — Combat & Survival
+
+- Added dumbbell pickups and throws (ATTACK or X), a patrol mob, weapon loss and contact protection, active-play energy drain, and steak and Harnaś pickups. The food PNG slots were empty during implementation. Both items use procedural graphics and load from their canonical paths when supplied.
+- The midpoint extends the PR01 save format. Restart and Continue spawn at the latest checkpoint with full energy, no weapon, and a nearby dumbbell. Falling, lethal contact, or zero energy triggers defeat. The end marker completes the run. Both terminal screens offer Restart and Back to Menu.
+- Local validation: `npm test` and `npm run build` passed. Vite reported the existing Phaser bundle-size advisory.
+
+### Owner acceptance
+
+- On Android Chrome and iPhone Safari, collect and throw the dumbbell while moving and jumping. Verify that throws defeat the mob, armed contact removes the weapon, and sustained contact does not deal repeated damage.
+- Check energy drain during play and freezing during interruption and on terminal screens. Collect both foods, run out of energy, fall, and restart.
+- Reach the midpoint, return to menu, then Continue. Verify the safe spawn, fresh energy and nearby weapon. Reach the end marker and repeat Restart, Back to Menu, Continue and New Game, including rotation with an overlay open.

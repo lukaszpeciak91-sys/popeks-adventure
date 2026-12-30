@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { assets, assetUrl } from './assets.js';
-import { viewport } from './config.js';
+import { createCombat } from './combat.js';
+import { levelEntry, viewport } from './config.js';
 
 const heroId = 'player-popek';
 const movement = {
@@ -15,7 +16,6 @@ const movement = {
 };
 
 const levelWidth = 1472;
-const entry = { x: 64, y: 210 };
 const bodySize = { width: 18, height: 32 };
 // x, top, width. The highest ascent (40 px) leaves about 0.66 s
 // to land a held jump. From rest, air acceleration gives about 93 px
@@ -77,8 +77,8 @@ function loadHero(scene, visual, fallback) {
   scene.load.start();
 }
 
-export function createWorld(parent, controls) {
-  let playing = false;
+export function createWorld(parent, controls, events) {
+  let spawnId = levelEntry.checkpointId;
   let running = false;
   let scene;
 
@@ -115,7 +115,7 @@ export function createWorld(parent, controls) {
         this.add.text(1406, 142, 'END', { fontFamily: 'monospace', fontSize: '14px' })
           .setBackgroundColor('#293a48').setPadding(4, 2);
 
-        this.player = this.add.rectangle(entry.x, entry.y, bodySize.width, bodySize.height)
+        this.player = this.add.rectangle(0, 0, bodySize.width, bodySize.height)
           .setVisible(false);
         this.physics.add.existing(this.player);
         this.player.body.setCollideWorldBounds(true).setMaxVelocity(movement.maxSpeed, 560);
@@ -125,13 +125,18 @@ export function createWorld(parent, controls) {
         this.visual = this.add.sprite(0, 0, '__MISSING')
           .setOrigin(...assets[heroId].anchor).setScale(0.58).setVisible(false);
 
+        this.combat = createCombat(this, events);
         scene = this;
-        this.resetEntry();
+        this.resetRun(spawnId);
         sync();
         loadHero(this, this.visual, this.fallback);
       },
-      resetEntry() {
-        this.player.body.reset(entry.x, entry.y);
+      resetRun(id) {
+        const spawn = this.combat.reset(id);
+        this.player.body.reset(spawn.x, spawn.y);
+        this.facing = 1;
+        this.visual.setAlpha(1);
+        this.fallback.setAlpha(1);
         this.player.body.setAcceleration(0);
         this.visual.anims.stop();
         if (this.visual.visible) this.visual.setFrame('idle');
@@ -146,11 +151,11 @@ export function createWorld(parent, controls) {
           levelWidth - viewport.width);
         for (const { layer, factor } of this.layers) layer.tilePositionX = camera.scrollX * factor;
       },
-      update() {
+      update(_time, delta) {
         if (!running) return;
         const { body } = this.player;
         if (body.top > viewport.height + 36) {
-          this.resetEntry();
+          events.terminal('defeat');
           return;
         }
 
@@ -158,13 +163,26 @@ export function createWorld(parent, controls) {
         const direction = Number(controls.held('right')) - Number(controls.held('left'));
         body.setAccelerationX(direction * (grounded ? movement.groundAcceleration : movement.airAcceleration));
         body.setDragX(grounded ? movement.groundDrag : movement.airDrag);
-        if (controls.takeJump() && grounded) body.setVelocityY(-movement.jumpSpeed);
+        if (controls.takePress('jump') && grounded) {
+          body.setVelocityY(-movement.jumpSpeed);
+          events.sound('jump');
+        }
         if (!controls.held('jump') && body.velocity.y < -movement.releasedJumpSpeed) {
           body.setVelocityY(-movement.releasedJumpSpeed);
         }
 
         this.updateView();
-        if (direction) this.visual.setFlipX(direction < 0);
+        if (direction) this.facing = direction;
+        this.visual.setFlipX(this.facing < 0);
+        const result = this.combat.update(body, this.facing, controls.takePress('attack'),
+          Math.min(delta, 50) / 1000);
+        if (result) {
+          events.terminal(result);
+          return;
+        }
+        const alpha = this.combat.protected ? 0.55 : 1;
+        this.visual.setAlpha(alpha);
+        this.fallback.setAlpha(alpha);
         if (!this.visual.visible) return;
         if (!grounded || body.velocity.y < 0) {
           this.visual.anims.stop();
@@ -180,12 +198,12 @@ export function createWorld(parent, controls) {
   });
 
   return {
-    setPlaying(value) {
-      if (value && !playing) scene?.resetEntry();
-      playing = value;
+    reset(id) {
+      spawnId = id;
+      scene?.resetRun(id);
     },
     setActive(value) {
-      running = playing && value;
+      running = value;
       sync();
     },
     resize: () => game.scale.refresh(),

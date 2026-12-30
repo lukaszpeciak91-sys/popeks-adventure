@@ -113,3 +113,15 @@ test('fullscreen handles unsupported API, rejected orientation lock and exiting'
   const screen = { orientation: { lock: async value => assert.equal(value, 'landscape') } };
   assert.equal(await toggleFullscreen(element, doc, screen), '');
 });
+
+test('midpoint saves survive reopening and New Game replaces them with the legacy entry', () => {
+  const local = memoryStorage();
+  const storage = createStorage(() => local);
+  assert.equal(storage.saveCheckpoint(), true);
+  assert.deepEqual(createStorage(() => local).readSave(), {
+    status: 'valid',
+    value: { ...levelEntry, checkpointId: 'midpoint' },
+  });
+  assert.equal(storage.saveEntry(), true);
+  assert.deepEqual(storage.readSave().value, levelEntry);
+});

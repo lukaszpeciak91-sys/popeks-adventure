@@ -32,7 +32,13 @@
         <section id="play" aria-label="Test Level" tabindex="-1" hidden>
           <div class="play-header">
             <button data-menu>Back to Menu</button>
-            <p id="save-status" class="status" role="status"></p>
+            <div class="play-status">
+              <div><span id="energy-label">Energy</span>
+                <progress id="energy" max="100" value="100" aria-labelledby="energy-label"></progress>
+              </div>
+              <span id="weapon">Unarmed</span>
+              <p id="save-status" class="status" role="status"></p>
+            </div>
           </div>
           <div id="play-controls">
             <div class="control-group">
@@ -46,6 +52,13 @@
           </div>
           <div id="play-paused" hidden>
             <button id="resume">Resume</button>
+          </div>
+          <div id="play-terminal" aria-labelledby="terminal-title" role="group" hidden>
+            <h2 id="terminal-title"></h2>
+            <div class="actions">
+              <button id="restart">Restart</button>
+              <button data-menu>Back to Menu</button>
+            </div>
           </div>
         </section>
       </div>
