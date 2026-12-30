@@ -11,7 +11,7 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 ## Reserved MVP slots (all MISSING)
 | ID | Runtime path | Role / fallback |
 |---|---|---|
-| player-popek | public/assets/player/popek-sheet.png | Nine poses; generated player shape with identical gameplay body |
+| player-popek | public/assets/player/popek-sheet.png | 256 × 256 px sheet with nine poses; generated player shape with identical gameplay body |
 | projectile-dumbbell | public/assets/projectiles/dumbbell.png | Single transparent sprite; procedural dumbbell |
 | enemy-test | public/assets/enemies/test-mob-sheet.png | Basic test mob; colored shape, no final species chosen |
 | item-steak | public/assets/items/steak.png | Energy pickup; colored icon |
@@ -27,7 +27,7 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 Menus/HUD/control labels and basic effects use code initially; no UI images required. A missing, corrupt or incompatible image must select a readable fallback without breaking startup or game state; log the asset ID once in development, not per frame. Validate sheet dimensions before registering animations. Missing music never blocks play. Fallbacks use the same origin, collision bodies, movement, timing, hit and pickup logic as real art. Development smoke test both with an empty assets directory and with supplied approved files.
 
 ## Hero sheet
-APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. WORKING dimension: 64 x 64 per frame, 192 x 192 total; confirm before final export. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
+APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. APPROVED file format: a transparent PNG measuring exactly 256 × 256 px. OPEN: frame dimensions, grid offset and transparent padding. Confirm these before final export and animation integration. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
 | Index | Pose |
 |---:|---|
 | 0 | idle |

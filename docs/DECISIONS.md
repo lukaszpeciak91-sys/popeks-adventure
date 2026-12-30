@@ -18,13 +18,13 @@ Status legend: APPROVED = user explicitly accepted; WORKING = agreed direction o
 | D012 | WORKING | No custom Actions at foundation; local build/test preferred due to account allowance history. |
 | D013 | OPEN | Exact touch layout and timing, physics tuning, invulnerability duration, stage progression, save granularity and art dimensions. |
 | D014 | OPEN | Hosting/deployment validation, player-facing language, final content and music delivery optimization. |
-| D015 | APPROVED | Exactly nine hero poses on a 3 x 3 sheet; separate dumbbell image. Final sheet not yet approved. |
+| D015 | APPROVED | Exactly nine hero poses on a 256 × 256 px PNG sheet with a 3 × 3 grid. The dumbbell is a separate image. Final sheet not yet approved. |
 | D016 | APPROVED | MVP: one test platforming level with one basic mob; movement/jump/throw, core collision, pickups/energy and restart. Missing artwork uses functional placeholders. |
 | D017 | APPROVED | Main menu: New Game, Continue, Fullscreen, Options; independent SFX and music volume. Fullscreen control not on play HUD. |
 | D018 | APPROVED | Continue survives ordinary reload/browser restart; landscape guard, fullscreen and best-effort automatic landscape lock, with manual rotation fallback. |
 | D019 | APPROVED | Basic SFX generated in code; owner supplies music later. Stable asset folders and filenames; PNG starting format. |
 | D020 | WORKING | WAV initial music format; evaluate compressed delivery only if download size warrants it. PR01 uses versioned localStorage records for the level entry and separate settings. Future checkpoint granularity remains open. |
-| D021 | WORKING | Runtime asset contract and reserved slots in ASSET_CONTRACT; 64 x 64 hero frame is a working size; final sheet and exact dimensions pending. |
+| D021 | WORKING | Runtime asset contract and reserved slots in ASSET_CONTRACT. Exact hero frame dimensions, grid offset and padding remain OPEN. |
 | D022 | WORKING | Level 01 residential Chełmiec-inspired route to a shop; platforming-first layered environment, quieter backgrounds, original hybrid visual direction (concept C with B readability recommended, not locked). School, church, rainy riverside and winter candidates; branching and mount mechanics open. |
 | D023 | WORKING | Left thumb for directional controls and right thumb for actions; one patrol mob; checkpoint restart with stable identifiers. |
 | D024 | APPROVED | Four mobile controls (LEFT, RIGHT, JUMP, ATTACK) with manual movement and simultaneous multitouch actions. |

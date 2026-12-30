@@ -1,7 +1,7 @@
 export const assets = {
   'player-popek': {
     path: 'player/popek-sheet.png', type: 'png',
-    frame: { width: 64, height: 64, columns: 3, rows: 3 }, anchor: [0.5, 1],
+    sheet: { width: 256, height: 256, columns: 3, rows: 3 }, anchor: [0.5, 1],
     fallback: 'player shape',
   },
   'projectile-dumbbell': { path: 'projectiles/dumbbell.png', type: 'png', fallback: 'drawn dumbbell' },

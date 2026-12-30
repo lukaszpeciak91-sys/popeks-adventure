@@ -10,7 +10,7 @@ Popek's Adventure is an original, humorous horizontal side-scrolling platformer 
 - Taking damage while armed removes the weapon and grants temporary invulnerability. Taking damage while unarmed causes defeat.
 - Energy decreases over time and depletion causes defeat. Steak and Harnaś pickups restore energy.
 - Future power-ups and mounts follow Adventure Island-inspired principles.
-- The hero sheet contains exactly nine poses in a 3 × 3 grid. The dumbbell is a separate sprite.
+- The 256 × 256 px hero PNG sheet contains exactly nine poses in a 3 × 3 grid. The dumbbell is a separate sprite.
 
 ## Established direction
 - Special transformation called Super Kelton, triggered by a fictionalized mass-gainer pickup (Mutant Mass is a candidate). Original transformation design, not an existing anime character.
