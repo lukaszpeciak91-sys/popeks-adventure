@@ -1,7 +1,19 @@
 export const assets = {
   'player-popek': {
     path: 'player/popek-sheet.png', type: 'png',
-    sheet: { width: 256, height: 256, columns: 3, rows: 3 }, anchor: [0.5, 1],
+    sheet: {
+      width: 256, height: 256,
+      // Tight alpha bounds: x, y, width, height. Feet align to the body bottom.
+      frames: {
+        idle: [23, 4, 39, 76],
+        'run-1': [101, 11, 54, 69],
+        'run-2': [193, 9, 41, 71],
+        'run-3': [13, 96, 60, 69],
+        'jump-up': [105, 95, 46, 65],
+        'jump-down': [186, 91, 54, 73],
+      },
+    },
+    anchor: [0.5, 1],
     fallback: 'player shape',
   },
   'projectile-dumbbell': { path: 'projectiles/dumbbell.png', type: 'png', fallback: 'drawn dumbbell' },

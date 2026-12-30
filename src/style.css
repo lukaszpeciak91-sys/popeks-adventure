@@ -40,6 +40,8 @@ body { margin: 0; }
   pointer-events: none;
 }
 
+#stage:has(#play[hidden]) #world { visibility: hidden; }
+
 canvas { image-rendering: pixelated; }
 
 .panel {
@@ -94,3 +96,52 @@ label {
 input { width: 52%; accent-color: #e8ba72; }
 .status { font-size: 0.85rem; }
 .status:empty { display: none; }
+
+#play {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#play:focus { outline: none; }
+
+.play-header, #play-controls {
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.play-header { top: 0.4rem; }
+
+#play-controls {
+  bottom: 0.4rem;
+  justify-content: space-between;
+}
+
+.control-group { display: flex; gap: 0.25rem; }
+
+[data-control] {
+  min-width: 44px;
+  min-height: clamp(44px, 13vmin, 68px);
+  padding-inline: clamp(0.25rem, 2vmin, 0.9rem);
+  font-size: clamp(0.65rem, 2.8vmin, 1rem);
+  background: #202b42df;
+  touch-action: none;
+}
+
+[data-control].held { background: #755940; }
+
+#play-paused {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #101523b8;
+}
+
+#play:has(#play-paused:not([hidden])) .play-header { z-index: 1; }

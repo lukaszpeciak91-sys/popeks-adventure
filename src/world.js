@@ -1,18 +1,92 @@
 import Phaser from 'phaser';
+import { assets, assetUrl } from './assets.js';
 import { viewport } from './config.js';
 
-const key = 'placeholder';
+const heroId = 'player-popek';
+const movement = {
+  gravity: 1000,
+  maxSpeed: 170,
+  groundAcceleration: 1050,
+  airAcceleration: 750,
+  groundDrag: 1250,
+  airDrag: 350,
+  jumpSpeed: 390,
+  releasedJumpSpeed: 155,
+};
 
-export function createWorld(parent) {
-  let active = false;
+const levelWidth = 1472;
+const entry = { x: 64, y: 210 };
+const bodySize = { width: 18, height: 32 };
+// x, top, width. The highest ascent (40 px) leaves about 0.66 s
+// to land a held jump. From rest, air acceleration gives about 93 px
+// of travel, or 70 px with Justimania's 25% margin. Gaps are at most 60 px.
+const platforms = [
+  [0, 226, 288],
+  [340, 194, 136],
+  [536, 154, 144],
+  [736, 192, 154],
+  [948, 224, 172],
+  [1176, 188, 296],
+];
+
+function createParallax(scene) {
+  const pattern = scene.make.graphics({ add: false });
+  pattern.fillStyle(0x324760);
+  pattern.fillTriangle(0, 210, 115, 93, 245, 210);
+  pattern.fillTriangle(190, 210, 350, 78, 480, 210);
+  pattern.fillRect(0, 210, viewport.width, 60);
+  pattern.generateTexture('graybox-far', viewport.width, viewport.height);
+  pattern.clear();
+  pattern.fillStyle(0x41586c);
+  for (const [x, y, width] of [[15, 194, 85], [112, 166, 56], [178, 181, 91],
+    [286, 151, 62], [372, 179, 84]]) {
+    pattern.fillRect(x, y, width, viewport.height - y);
+  }
+  pattern.generateTexture('graybox-mid', viewport.width, viewport.height);
+  pattern.destroy();
+
+  return ['graybox-far', 'graybox-mid'].map((key, index) => {
+    const layer = scene.add.tileSprite(0, 0, viewport.width, viewport.height, key);
+    layer.setOrigin(0).setScrollFactor(0);
+    return { layer, factor: [0.2, 0.45][index] };
+  });
+}
+
+function loadHero(scene, visual, fallback) {
+  const { sheet } = assets[heroId];
+  scene.load.once('complete', () => {
+    const texture = scene.textures.get(heroId);
+    const { width, height } = texture.getSourceImage();
+    if (width !== sheet.width || height !== sheet.height) {
+      if (import.meta.env.DEV) console.warn(`Using fallback for ${heroId}`);
+      return;
+    }
+    for (const [name, bounds] of Object.entries(sheet.frames)) {
+      texture.add(name, 0, ...bounds);
+    }
+    scene.anims.create({
+      key: 'hero-run',
+      frames: ['run-1', 'run-2', 'run-3'].map(frame => ({ key: heroId, frame })),
+      frameRate: 10,
+      repeat: -1,
+    });
+    visual.setTexture(heroId, 'idle').setVisible(true);
+    fallback.setVisible(false);
+  });
+  scene.load.image(heroId, assetUrl(heroId));
+  scene.load.start();
+}
+
+export function createWorld(parent, controls) {
   let playing = false;
+  let running = false;
   let scene;
 
   function sync() {
     if (!scene) return;
-    scene.decoration.setVisible(playing);
-    if (active && playing && scene.scene.isPaused()) scene.scene.resume();
-    if ((!active || !playing) && !scene.scene.isPaused()) scene.scene.pause();
+    if (running) scene.physics.world.resume();
+    else scene.physics.world.pause();
+    scene.visual.anims.timeScale = running ? 1 : 0;
   }
 
   const game = new Phaser.Game({
@@ -22,29 +96,96 @@ export function createWorld(parent) {
     backgroundColor: '#22354a',
     pixelArt: true,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    physics: { default: 'arcade' },
+    physics: { default: 'arcade', arcade: { gravity: { y: movement.gravity } } },
     audio: { noAudio: true },
     input: { keyboard: false, mouse: false, touch: false, gamepad: false },
     scene: {
-      key,
       create() {
-        // Procedural decoration only. No level geometry or art dependency.
-        this.decoration = this.add.graphics();
-        this.decoration.lineStyle(2, 0x7d9bb5, 0.65);
-        this.decoration.strokeRect(10, 10, viewport.width - 20, viewport.height - 20);
+        this.layers = createParallax(this);
+        this.cameras.main.setBounds(0, 0, levelWidth, viewport.height);
+        this.physics.world.setBounds(0, 0, levelWidth, viewport.height, true, true, false, false);
+
+        const terrain = this.physics.add.staticGroup();
+        for (const [x, y, width] of platforms) {
+          const block = this.add.rectangle(x + width / 2, (y + 320) / 2, width, 320 - y, 0x657077);
+          terrain.add(block);
+          this.add.rectangle(x + width / 2, y + 2, width, 4, 0xaebaad);
+        }
+        this.add.rectangle(1400, 165, 4, 46, 0xf3db95);
+        this.add.text(1406, 142, 'END', { fontFamily: 'monospace', fontSize: '14px' })
+          .setBackgroundColor('#293a48').setPadding(4, 2);
+
+        this.player = this.add.rectangle(entry.x, entry.y, bodySize.width, bodySize.height)
+          .setVisible(false);
+        this.physics.add.existing(this.player);
+        this.player.body.setCollideWorldBounds(true).setMaxVelocity(movement.maxSpeed, 560);
+        this.physics.add.collider(this.player, terrain);
+
+        this.fallback = this.add.rectangle(0, 0, 24, 37, 0xffc66d).setOrigin(0.5, 1);
+        this.visual = this.add.sprite(0, 0, '__MISSING')
+          .setOrigin(...assets[heroId].anchor).setScale(0.58).setVisible(false);
+
         scene = this;
+        this.resetEntry();
         sync();
+        loadHero(this, this.visual, this.fallback);
+      },
+      resetEntry() {
+        this.player.body.reset(entry.x, entry.y);
+        this.player.body.setAcceleration(0);
+        this.visual.anims.stop();
+        if (this.visual.visible) this.visual.setFrame('idle');
+        this.visual.setFlipX(false);
+        this.updateView();
+      },
+      updateView() {
+        const { body } = this.player;
+        for (const art of [this.visual, this.fallback]) art.setPosition(body.center.x, body.bottom);
+        const camera = this.cameras.main;
+        camera.scrollX = Phaser.Math.Clamp(body.center.x - viewport.width * 0.42, 0,
+          levelWidth - viewport.width);
+        for (const { layer, factor } of this.layers) layer.tilePositionX = camera.scrollX * factor;
+      },
+      update() {
+        if (!running) return;
+        const { body } = this.player;
+        if (body.top > viewport.height + 36) {
+          this.resetEntry();
+          return;
+        }
+
+        const grounded = body.blocked.down;
+        const direction = Number(controls.held('right')) - Number(controls.held('left'));
+        body.setAccelerationX(direction * (grounded ? movement.groundAcceleration : movement.airAcceleration));
+        body.setDragX(grounded ? movement.groundDrag : movement.airDrag);
+        if (controls.takeJump() && grounded) body.setVelocityY(-movement.jumpSpeed);
+        if (!controls.held('jump') && body.velocity.y < -movement.releasedJumpSpeed) {
+          body.setVelocityY(-movement.releasedJumpSpeed);
+        }
+
+        this.updateView();
+        if (direction) this.visual.setFlipX(direction < 0);
+        if (!this.visual.visible) return;
+        if (!grounded || body.velocity.y < 0) {
+          this.visual.anims.stop();
+          this.visual.setFrame(body.velocity.y < 0 ? 'jump-up' : 'jump-down');
+        } else if (Math.abs(body.velocity.x) > 8) {
+          this.visual.play('hero-run', true);
+        } else {
+          this.visual.anims.stop();
+          this.visual.setFrame('idle');
+        }
       },
     },
   });
 
   return {
     setPlaying(value) {
+      if (value && !playing) scene?.resetEntry();
       playing = value;
-      sync();
     },
     setActive(value) {
-      active = value;
+      running = playing && value;
       sync();
     },
     resize: () => game.scale.refresh(),

@@ -1,6 +1,6 @@
 # Asset contract
 
-The runtime paths and stable IDs below are the MVP integration contract. Creative approval of actual artwork and numeric dimensions is separate. All files are currently MISSING in the repository; folder markers are not assets.
+The runtime paths and stable IDs below are the MVP integration contract. Creative approval of actual artwork and numeric dimensions is separate. The hero and dumbbell PNGs are present. Other slots remain missing; folder markers are not assets.
 
 ## Formats and paths
 - PNG (lossless, alpha where needed) for pixel-art sprites, tiles and backgrounds. Nearest-neighbor rendering; no JPEG or lossy WebP. Lossless WebP may be considered later for large backgrounds only if measured savings warrant it; do not convert approved originals without permission.
@@ -10,11 +10,11 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 
 - APPROVED: player (including Super Kelton) and enemy sprite sheets are transparent PNG exports of exactly 256 × 256 px. Frame count, grid, padding and anchor are asset-specific; the approved nine-pose hero layout remains unchanged. Do not infer frame dimensions by dividing the sheet size.
 
-## Reserved MVP slots (all MISSING)
+## Reserved MVP slots
 | ID | Runtime path | Role / fallback |
 |---|---|---|
-| player-popek | public/assets/player/popek-sheet.png | 256 × 256 px sheet with nine poses; generated player shape with identical gameplay body |
-| projectile-dumbbell | public/assets/projectiles/dumbbell.png | Single transparent sprite; procedural dumbbell |
+| player-popek | public/assets/player/popek-sheet.png | Present; PR02 uses six locomotion poses. Generated player shape shares the gameplay body. |
+| projectile-dumbbell | public/assets/projectiles/dumbbell.png | Present; 64 × 64 px transparent sprite reserved for PR03. |
 | enemy-test | public/assets/enemies/test-mob-sheet.png | 256 × 256 px sheet; basic test mob; colored shape, no final species chosen |
 | item-steak | public/assets/items/steak.png | Energy pickup; colored icon |
 | item-harnas | public/assets/items/harnas.png | Energy pickup; colored icon |
@@ -29,7 +29,7 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 Menus/HUD/control labels and basic effects use code initially; no UI images required. A missing, corrupt or incompatible image must select a readable fallback without breaking startup or game state; log the asset ID once in development, not per frame. Validate sheet dimensions before registering animations. Missing music never blocks play. Fallbacks use the same origin, collision bodies, movement, timing, hit and pickup logic as real art. Validate missing-asset fallback and approved artwork when relevant to the current change; follow AGENTS.md for validation scope.
 
 ## Hero sheet
-APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. APPROVED file format: a transparent PNG measuring exactly 256 × 256 px. OPEN: frame dimensions, grid offset and transparent padding. Confirm these before final export and animation integration. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
+APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. APPROVED file format: a transparent PNG measuring exactly 256 × 256 px. PR02 registers the first six poses using measured alpha rectangles in `src/assets.js`; the bottom-center anchor aligns each pose with the independent collision body. Final export geometry remains open. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
 | Index | Pose |
 |---:|---|
 | 0 | idle |
@@ -41,7 +41,7 @@ APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells
 | 6 | throw |
 | 7 | hurt |
 | 8 | defeat |
-Air throw may reuse frame 6; run 8–12 FPS candidate. Do not rely on AI for exact grid alignment: review alpha, bounds, baseline, identity and crisp pixels before approval. Hitbox never derives from opaque sprite bounds. Hero draft exists outside repo, not a finished production sheet.
+Air throw may reuse frame 6; run 8–12 FPS candidate. Do not rely on AI for exact grid alignment: review alpha, bounds, baseline, identity and crisp pixels before approval. Hitbox never derives from opaque sprite bounds. The current runtime PNG is provisional.
 
 ## Later assets (reserved conventions, not MVP deliverables)
 - player/super-kelton-sheet.png, original transformed hero; attack pose is a rush strike, not a dumbbell throw. Exact variant frames TBD.

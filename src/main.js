@@ -2,6 +2,7 @@ import './style.css';
 import { createAudio } from './audio.js';
 import { observeLifecycle, toggleFullscreen } from './lifecycle.js';
 import { createStorage } from './storage.js';
+import { createControls } from './controls.js';
 import { createWorld } from './world.js';
 
 const byId = id => document.getElementById(id);
@@ -16,13 +17,32 @@ const panels = ['menu', 'options', 'play'].map(byId);
 const storage = createStorage();
 const settings = storage.readSettings();
 const audio = createAudio(settings.volumes);
-const world = createWorld(byId('world'));
 const listeners = new AbortController();
 const options = { signal: listeners.signal };
+const play = byId('play');
+const paused = byId('play-paused');
+const resume = byId('resume');
+const controls = createControls(play, options);
+const world = createWorld(byId('world'), controls);
+let playing = false;
+let active = false;
+let interrupted = false;
+
+function syncPlay() {
+  const running = playing && active && !interrupted;
+  controls.setEnabled(running);
+  byId('play-controls').hidden = !running;
+  paused.hidden = !interrupted;
+  resume.disabled = !active;
+  world.setActive(running);
+  audio.setActive(active && !interrupted);
+}
 
 const lifecycle = observeLifecycle({
   area,
-  onChange({ portrait, active, fullscreen: element, size }) {
+  onChange({ portrait, active: available, rotated, fullscreen: element, size }) {
+    active = available;
+    if (playing && (!active || rotated)) interrupted = true;
     stage.hidden = portrait;
     rotate.hidden = !portrait;
     if (!portrait) {
@@ -32,8 +52,7 @@ const lifecycle = observeLifecycle({
     }
     const expanded = element === app;
     fullscreen.textContent = expanded ? 'Exit Fullscreen' : 'Fullscreen';
-    world.setActive(active);
-    audio.setActive(active);
+    syncPlay();
   },
 });
 
@@ -49,10 +68,14 @@ function refreshSave() {
 
 function show(name) {
   panels.forEach(panel => { panel.hidden = panel.id !== name; });
-  world.setPlaying(name === 'play');
+  playing = name === 'play';
+  interrupted = playing && !active;
+  world.setPlaying(playing);
+  syncPlay();
   audio.setTrack(name === 'play' ? 'music-test' : 'music-menu');
   if (name === 'menu') refreshSave();
-  byId(name).querySelector('button, input')?.focus({ preventScroll: true });
+  const focus = playing ? play : byId(name).querySelector('button, input');
+  focus?.focus({ preventScroll: true });
 }
 
 byId('new-game').addEventListener('click', () => {
@@ -74,6 +97,14 @@ byId('options-button').addEventListener('click', () => show('options'), options)
 for (const button of app.querySelectorAll('[data-menu]')) {
   button.addEventListener('click', () => show('menu'), options);
 }
+
+resume.addEventListener('click', () => {
+  if (!playing || !active) return;
+  interrupted = false;
+  syncPlay();
+  audio.click();
+  play.focus({ preventScroll: true });
+}, options);
 
 fullscreen.addEventListener('click', async () => {
   fullscreen.disabled = true;
@@ -99,7 +130,7 @@ for (const channel of ['sfx', 'music']) {
 }
 
 app.addEventListener('click', event => {
-  if (event.target.closest('button')) audio.click();
+  if (event.target.closest('button:not([data-control], #resume)')) audio.click();
 }, { ...options, capture: true });
 window.addEventListener('storage', () => {
   if (!byId('menu').hidden) refreshSave();
@@ -109,6 +140,7 @@ show('menu');
 
 function destroy() {
   lifecycle.destroy();
+  controls.setEnabled(false);
   listeners.abort();
   audio.destroy();
   world.destroy();
