@@ -21,4 +21,16 @@ Start with docs/PROGRESS.md and docs/DECISIONS.md. Read the relevant design, tec
 - Use the simplest sufficient model; suggest stronger tools only for clear benefit. Track total cost and rework, not artificial usage experiments.
 
 ## Verification
-Test pure logic locally when implemented. Physical Android Chrome and iPhone Safari checks are required for touch, orientation, viewport, lifecycle, audio and game feel; source tests do not prove device usability. Report source and physical-device validation separately. Do not claim a build exists until verified.
+Automated validation is governed by the Lean Execution Protocol below. Physical Android Chrome and iPhone Safari checks are required for touch, orientation, viewport, lifecycle, audio and game feel; source tests do not prove device usability. Report source and physical-device validation separately. Do not claim a build exists until verified.
+
+## NEPAHU Lean Execution Protocol V1
+- Keep the approved specification in the repository as the single source of truth. Tasks should reference it briefly, not duplicate it.
+- Read only the specification and directly relevant files; inspect prior projects only for a specific reusable solution.
+- Implement only approved scope. No speculative systems or unrelated refactoring.
+- Add automated tests only for critical stable contracts or confirmed regressions. Do not lock provisional gameplay values, placeholder visuals or temporary behavior into tests.
+- Run relevant existing tests and one final build for code changes; documentation-only changes require diff inspection only.
+- Do not duplicate owner manual validation or launch extensive browser automation unless explicitly requested.
+- Gameplay feel and physical-device acceptance belong to the owner.
+- Update only affected documentation. Report actual blockers, deviations and validation results concisely.
+- Stop at the requested deliverable. No automatic merge, deployment or next task.
+- Use the simplest sufficient model; obtain owner approval before escalating reasoning effort.
