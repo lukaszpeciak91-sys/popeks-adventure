@@ -57,7 +57,7 @@
 
 - On Android Chrome and iPhone Safari, collect and throw the dumbbell while moving and jumping. Verify that throws defeat the mob, armed contact removes the weapon, and sustained contact causes defeat once temporary invulnerability expires.
 - Check energy drain during play and freezing during interruption and on terminal screens. Collect both foods, run out of energy, fall, and restart.
-- Reach the midpoint, return to menu, then Continue. Verify the safe spawn, fresh energy and nearby weapon. Reach the end marker and repeat Restart, Back to Menu, Continue and New Game, including rotation with an overlay open.
+- Reach the midpoint and reload, then Continue. Verify the safe spawn, fresh energy and nearby weapon. For live menu suspension, follow PR05 acceptance. Reach the end marker and repeat Restart, Back to Menu, Continue and New Game, including rotation with an overlay open.
 
 ## MVP-PR04 — Asset Integration & MVP Polish
 
@@ -69,3 +69,8 @@
 ### Owner acceptance
 
 - On Android Chrome and iPhone Safari, play the test level from entry to finish. Check movement, jump, simultaneous touch input, standing and air throws, hurt and protection feedback, energy pickups, defeat and restart, checkpoint and Continue, repeated menu navigation, rotation, fullscreen and audio settings. Physical-device acceptance is pending.
+
+## MVP-PR05 — Pause, Continue & Final Gameplay Feedback
+
+- Implemented live-run suspension and checkpoint fallback, plus the approved grounded run animation and nonlethal recoil. See [MVP-PR05](MVP-PR05.md) for the continuation rules and owner acceptance checklist. Physical-device acceptance is pending.
+- Local validation: `npm test` and `npm run build` passed. Vite reported the existing large-chunk advisory. A focused check with simulated UI, storage and lifecycle events verified live Continue, interruption Resume, overwrite confirmation, terminal Restart and checkpoint fallback.
