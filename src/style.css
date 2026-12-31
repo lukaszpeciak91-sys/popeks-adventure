@@ -239,3 +239,18 @@ button:enabled:active, [data-control].held {
 [data-control="left"], [data-control="right"] {
   font-size: clamp(1.4rem, 6vmin, 2rem);
 }
+
+#new-game-confirmation {
+  width: min(calc(100% - 1.5rem), 25rem);
+  max-height: calc(100% - 1rem);
+  padding: 1rem;
+  color: inherit;
+  background: #192237;
+  border: 1px solid #e8ba72;
+  border-radius: 0.25rem;
+  text-align: center;
+}
+
+#new-game-confirmation::backdrop { background: #101523b8; }
+#confirmation-message { margin-block: 0.55rem 0.8rem; }
+#new-game-confirmation .actions { margin-inline: auto; }

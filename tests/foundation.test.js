@@ -104,10 +104,10 @@ test('lifecycle combines interruption conditions and removes observers and liste
 
 test('fullscreen handles unsupported API, rejected orientation lock and exiting', async () => {
   const doc = {};
-  assert.match(await toggleFullscreen({}, doc, {}), /unavailable/);
+  assert.match(await toggleFullscreen({}, doc, {}), /niedostępny/);
   const element = { requestFullscreen: async () => { doc.fullscreenElement = element; } };
   const failingScreen = { orientation: { lock: async () => { throw new Error('Denied'); } } };
-  assert.match(await toggleFullscreen(element, doc, failingScreen), /manually/);
+  assert.match(await toggleFullscreen(element, doc, failingScreen), /ręcznie/);
   doc.exitFullscreen = async () => { doc.fullscreenElement = null; };
   assert.equal(await toggleFullscreen(element, doc, {}), '');
   const screen = { orientation: { lock: async value => assert.equal(value, 'landscape') } };

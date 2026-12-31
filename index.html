@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,60 +14,68 @@
         <section id="menu" class="panel" aria-labelledby="title">
           <h1 id="title">Popek's Adventure</h1>
           <div class="actions">
-            <button id="new-game" disabled>New Game</button>
-            <button id="continue" disabled>Continue</button>
-            <button id="options-button">Options</button>
+            <button id="new-game" disabled>Nowa gra</button>
+            <button id="continue" disabled>Kontynuuj</button>
+            <button id="options-button">Ustawienia</button>
           </div>
-          <button id="fullscreen" type="button" aria-label="Fullscreen" aria-pressed="false" title="Enter Fullscreen">
+          <button id="fullscreen" type="button" aria-label="Pełny ekran" aria-pressed="false" title="Włącz pełny ekran">
             <span aria-hidden="true">⛶</span>
           </button>
-          <p id="world-status" class="status" role="status">Loading game…</p>
+          <p id="world-status" class="status" role="status">Wczytywanie gry…</p>
           <p id="fullscreen-status" class="status" role="status"></p>
           <p id="menu-status" class="status" role="status"></p>
         </section>
+        <dialog id="new-game-confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+          <h2 id="confirmation-title">Nowa gra</h2>
+          <p id="confirmation-message"></p>
+          <div class="actions">
+            <button type="button" id="confirm-new-game">Rozpocznij od nowa</button>
+            <button type="button" id="cancel-new-game" autofocus>Anuluj</button>
+          </div>
+        </dialog>
         <section id="options" class="panel" aria-labelledby="options-title" hidden>
-          <h2 id="options-title">Options</h2>
-          <label>SFX volume <input id="sfx" type="range" min="0" max="1" step="0.05"></label>
-          <label>Music volume <input id="music" type="range" min="0" max="1" step="0.05"></label>
-          <button data-menu>Back to Menu</button>
+          <h2 id="options-title">Ustawienia</h2>
+          <label>Efekty <input id="sfx" type="range" min="0" max="1" step="0.05"></label>
+          <label>Muzyka <input id="music" type="range" min="0" max="1" step="0.05"></label>
+          <button data-menu>Menu</button>
           <p id="settings-status" class="status" role="status"></p>
         </section>
-        <section id="play" aria-label="Test Level" tabindex="-1" hidden>
+        <section id="play" aria-label="Poziom testowy" tabindex="-1" hidden>
           <div class="play-header">
-            <button data-menu>Back to Menu</button>
+            <button data-menu>Menu</button>
             <div class="play-status">
-              <div><span id="energy-label">Energy</span>
+              <div><span id="energy-label">Energia</span>
                 <progress id="energy" max="100" value="100" aria-labelledby="energy-label"></progress>
               </div>
-              <span id="weapon">Unarmed</span>
+              <span id="weapon">Bez broni</span>
               <p id="save-status" class="status" role="status"></p>
             </div>
           </div>
           <div id="play-controls">
             <div class="control-group">
-              <button data-control="left" aria-label="Left">←</button>
-              <button data-control="right" aria-label="Right">→</button>
+              <button data-control="left" aria-label="W lewo">←</button>
+              <button data-control="right" aria-label="W prawo">→</button>
             </div>
             <div class="control-group">
-              <button data-control="jump">Jump</button>
-              <button data-control="attack">Attack</button>
+              <button data-control="jump">Skok</button>
+              <button data-control="attack">Atak</button>
             </div>
           </div>
           <div id="play-paused" hidden>
-            <button id="resume">Resume</button>
+            <button id="resume">Wznów</button>
           </div>
           <div id="play-terminal" aria-labelledby="terminal-title" role="group" hidden>
             <h2 id="terminal-title"></h2>
             <div class="actions">
-              <button id="restart">Restart</button>
-              <button data-menu>Back to Menu</button>
+              <button id="restart">Spróbuj ponownie</button>
+              <button data-menu>Menu</button>
             </div>
           </div>
         </section>
       </div>
       <section id="rotate" class="panel" aria-labelledby="rotate-title" hidden>
-        <h2 id="rotate-title">Rotate your device</h2>
-        <p>Turn to landscape to continue.</p>
+        <h2 id="rotate-title">Obróć urządzenie</h2>
+        <p>Aby kontynuować, ustaw urządzenie poziomo.</p>
       </section>
     </div>
   </main>

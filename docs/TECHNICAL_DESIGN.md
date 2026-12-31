@@ -17,6 +17,7 @@ Reuse principles from Justimania, not its portrait viewport, automatic bounce or
 - Manual ground jump; air steering; responsive acceleration/deceleration.
 - Candidate: variable jump height, short coyote time and input buffer; validate by feel.
 - Stable body collision independent of artwork, transparent margins and animation frames; feet anchored to ground. Separate player/enemy damage areas, projectile colliders and terrain geometry. Slightly forgiving contact boundaries; exact sizes after physical testing.
+- Dumbbell throws integrate an arc and spin on active-play time. A two-axis swept hitbox selects the earliest contact with terrain or the mob independently of sprite rotation. See [MVP-PR07](MVP-PR07.md).
 - Design required jumps with conservative reachable envelopes and safety margin; avoid impossible jumps and blind landings. No need for procedural levels unless explicitly approved.
 - Camera follows horizontal player progress with room to see upcoming hazards; exact backtracking and vertical follow TBD.
 
@@ -25,7 +26,7 @@ WORKING layout: left thumb LEFT/RIGHT, right thumb JUMP/ATTACK; support simultan
 Use a simple DOM overlay for menu/game-over/victory where suitable, with deterministic reset.
 
 ## Persistence and menus
-Approved behavior: New Game, Continue (enabled with a suspended live run or a valid save), Fullscreen and Options; separate SFX and music volume, saved across ordinary reload and browser closure. New Game explicitly confirms before replacing existing progress. See [MVP-PR05](MVP-PR05.md) for live suspension, lifecycle Resume and checkpoint fallback.
+Approved behavior: New Game, Continue (enabled with a suspended live run or a valid save), Fullscreen and Options; separate SFX and music volume, saved across ordinary reload and browser closure. Player-facing copy is Polish. A native modal confirms New Game when a live run is suspended, a midpoint is saved or the save is unreadable. A fresh or entry-only save without a live run opens directly. See [MVP-PR05](MVP-PR05.md) for live suspension, lifecycle Resume and checkpoint fallback.
 Working implementation: versioned JSON in localStorage, separate namespaced keys (popeks-adventure:save:v1 and popeks-adventure:settings:v1). Store stable level/checkpoint IDs and progression, not transient physics objects; save at checkpoint/level start/completion and settings changes. The test level has entry and midpoint checkpoints. Checkpoint recovery starts at a safe spawn with full energy and a weapon pickup nearby. Menu return preserves progress; New Game resets only game progress, not options. Validate schema and defaults/migrations; corrupt or unavailable storage must fail safely with usable New Game and honest save warning. No promise of survival after clearing site data, private browsing or change of origin/host; cache is not the save store. No cloud account, backend or service worker required.
 
 ## Audio

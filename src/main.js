@@ -12,6 +12,8 @@ const area = byId('safe-area');
 const stage = byId('stage');
 const rotate = byId('rotate');
 const newGame = byId('new-game');
+const confirmation = byId('new-game-confirmation');
+const confirmationMessage = byId('confirmation-message');
 const worldStatus = byId('world-status');
 const continueButton = byId('continue');
 const fullscreen = byId('fullscreen');
@@ -45,21 +47,21 @@ const world = createWorld(byId('world'), controls, {
     refreshSave();
   },
   failed() {
-    worldStatus.textContent = 'The game could not start. Reload to try again.';
+    worldStatus.textContent = 'Nie udało się uruchomić gry. Odśwież stronę, aby spróbować ponownie.';
   },
   status(percent, armed) {
     energy.value = percent;
-    weapon.textContent = armed ? 'Armed' : 'Unarmed';
+    weapon.textContent = armed ? 'Uzbrojony' : 'Bez broni';
   },
   checkpoint(id) {
     checkpoint = id;
-    saveStatus.textContent = storage.saveCheckpoint() ? '' : 'Progress could not be saved.';
+    saveStatus.textContent = storage.saveCheckpoint() ? '' : 'Nie udało się zapisać postępu.';
   },
   sound: name => audio.play(name),
   terminal(result) {
     audio.play(result);
     run = 'terminal';
-    byId('terminal-title').textContent = result === 'finish' ? 'Level Complete' : 'Defeated';
+    byId('terminal-title').textContent = result === 'finish' ? 'Poziom ukończony' : 'Koniec gry';
     syncPlay();
     restart.focus({ preventScroll: true });
   },
@@ -81,6 +83,7 @@ const lifecycle = observeLifecycle({
   onChange({ portrait, active: available, rotated, fullscreen: element, size }) {
     active = available;
     if (playing && run === 'live' && (!active || rotated)) interrupted = true;
+    if (portrait && confirmation.open) confirmation.close();
     stage.hidden = portrait;
     rotate.hidden = !portrait;
     if (!portrait) {
@@ -90,7 +93,7 @@ const lifecycle = observeLifecycle({
     }
     const expanded = element === app;
     fullscreen.setAttribute('aria-pressed', String(expanded));
-    fullscreen.title = expanded ? 'Exit Fullscreen' : 'Enter Fullscreen';
+    fullscreen.title = expanded ? 'Wyłącz pełny ekran' : 'Włącz pełny ekran';
     syncPlay();
   },
 });
@@ -100,8 +103,8 @@ function refreshSave() {
   newGame.disabled = !worldReady;
   continueButton.disabled = !worldReady || (run !== 'live' && save.status !== 'valid');
   menuStatus.textContent = {
-    unavailable: 'Save storage is unavailable.',
-    invalid: 'Saved progress cannot be restored.',
+    unavailable: 'Zapisywanie gry jest niedostępne.',
+    invalid: 'Nie można odczytać zapisu gry.',
   }[save.status] ?? '';
   return save;
 }
@@ -124,22 +127,37 @@ function resetRun(id) {
   world.reset(checkpoint);
 }
 
-newGame.addEventListener('click', () => {
-  if (!worldReady) return;
-  const { status, value } = refreshSave();
-  let confirmation;
-  if (run === 'live') {
-    confirmation = 'Start a new game and discard your current run?';
-  } else if (status === 'invalid') {
-    confirmation = 'Replace the unreadable save with a new game?';
-  } else if (status === 'valid' && value.checkpointId !== levelEntry.checkpointId) {
-    confirmation = 'Start a new game and replace your saved checkpoint?';
-  }
-  if (confirmation && !window.confirm(confirmation)) return;
+function startNewGame() {
   resetRun(levelEntry.checkpointId);
-  const saved = status !== 'unavailable' && storage.saveEntry();
-  saveStatus.textContent = saved ? '' : 'Progress could not be saved.';
+  const saved = storage.readSave().status !== 'unavailable' && storage.saveEntry();
+  saveStatus.textContent = saved ? '' : 'Nie udało się zapisać postępu.';
   show('play');
+}
+
+newGame.addEventListener('click', () => {
+  if (!worldReady || confirmation.open || stage.hidden) return;
+  const { status, value } = refreshSave();
+  let warning;
+  if (run === 'live') {
+    warning = 'Utracisz postęp w bieżącej rozgrywce. Rozpocząć od nowa?';
+  } else if (status === 'invalid') {
+    warning = 'Zapis jest nieczytelny. Zastąpić go nową grą?';
+  } else if (status === 'valid' && value.checkpointId !== levelEntry.checkpointId) {
+    warning = 'Utracisz zapisany punkt kontrolny. Rozpocząć od nowa?';
+  }
+  if (!warning) {
+    startNewGame();
+    return;
+  }
+  confirmationMessage.textContent = warning;
+  confirmation.showModal();
+}, options);
+
+byId('cancel-new-game').addEventListener('click', () => confirmation.close(), options);
+byId('confirm-new-game').addEventListener('click', () => {
+  if (!confirmation.open || !active) return;
+  confirmation.close();
+  startNewGame();
 }, options);
 
 continueButton.addEventListener('click', () => {
@@ -184,14 +202,14 @@ fullscreen.addEventListener('click', async () => {
 }, options);
 
 const settingsStatus = byId('settings-status');
-if (settings.status === 'unavailable') settingsStatus.textContent = 'Settings storage is unavailable.';
+if (settings.status === 'unavailable') settingsStatus.textContent = 'Zapisywanie ustawień jest niedostępne.';
 for (const channel of ['sfx', 'music']) {
   const slider = byId(channel);
   slider.value = settings.volumes[channel];
   slider.addEventListener('input', () => {
     settings.volumes[channel] = slider.valueAsNumber;
     audio.setVolumes(settings.volumes);
-    settingsStatus.textContent = storage.saveSettings(settings.volumes) ? '' : 'Settings could not be saved.';
+    settingsStatus.textContent = storage.saveSettings(settings.volumes) ? '' : 'Nie udało się zapisać ustawień.';
   }, options);
   slider.addEventListener('change', () => audio.click(), options);
 }
@@ -207,6 +225,7 @@ show('menu');
 
 function destroy() {
   lifecycle.destroy();
+  confirmation.close();
   controls.setEnabled(false);
   listeners.abort();
   audio.destroy();
