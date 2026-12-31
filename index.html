@@ -14,11 +14,14 @@
         <section id="menu" class="panel" aria-labelledby="title">
           <h1 id="title">Popek's Adventure</h1>
           <div class="actions">
-            <button id="new-game">New Game</button>
+            <button id="new-game" disabled>New Game</button>
             <button id="continue" disabled>Continue</button>
             <button id="options-button">Options</button>
-            <button id="fullscreen">Fullscreen</button>
           </div>
+          <button id="fullscreen" type="button" aria-label="Fullscreen" aria-pressed="false" title="Enter Fullscreen">
+            <span aria-hidden="true">⛶</span>
+          </button>
+          <p id="world-status" class="status" role="status">Loading game…</p>
           <p id="fullscreen-status" class="status" role="status"></p>
           <p id="menu-status" class="status" role="status"></p>
         </section>
@@ -42,12 +45,12 @@
           </div>
           <div id="play-controls">
             <div class="control-group">
-              <button data-control="left">LEFT</button>
-              <button data-control="right">RIGHT</button>
+              <button data-control="left" aria-label="Left">←</button>
+              <button data-control="right" aria-label="Right">→</button>
             </div>
             <div class="control-group">
-              <button data-control="jump">JUMP</button>
-              <button data-control="attack">ATTACK</button>
+              <button data-control="jump">Jump</button>
+              <button data-control="attack">Attack</button>
             </div>
           </div>
           <div id="play-paused" hidden>
