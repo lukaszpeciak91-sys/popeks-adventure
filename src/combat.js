@@ -81,7 +81,6 @@ export function createCombat(scene, events) {
   let armed;
   let protection;
   let cooldown;
-  let contact;
   let patrolDirection;
   let displayedEnergy;
   let displayedWeapon;
@@ -109,7 +108,6 @@ export function createCombat(scene, events) {
       energy = combat.energyMax;
       armed = false;
       protection = cooldown = 0;
-      contact = false;
       patrolDirection = 1;
       mob.setX(patrol.start).setVisible(true);
       for (const projectile of projectiles) projectile.art.destroy();
@@ -183,14 +181,13 @@ export function createCombat(scene, events) {
       }
 
       const touching = mob.visible && intersects(damageArea, mobArea);
-      if (touching && !contact && protection === 0) {
+      if (touching && protection === 0) {
         if (!armed) return 'defeat';
         armed = false;
         protection = combat.protectionTime;
         publish();
         events.sound('hurt');
       }
-      contact = touching;
 
       if (checkpoint !== checkpointId && body.blocked.down && intersects(playerArea, checkpointArea)) {
         checkpoint = checkpointId;

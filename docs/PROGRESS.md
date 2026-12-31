@@ -55,6 +55,6 @@
 
 ### Owner acceptance
 
-- On Android Chrome and iPhone Safari, collect and throw the dumbbell while moving and jumping. Verify that throws defeat the mob, armed contact removes the weapon, and sustained contact does not deal repeated damage.
+- On Android Chrome and iPhone Safari, collect and throw the dumbbell while moving and jumping. Verify that throws defeat the mob, armed contact removes the weapon, and sustained contact causes defeat once temporary invulnerability expires.
 - Check energy drain during play and freezing during interruption and on terminal screens. Collect both foods, run out of energy, fall, and restart.
 - Reach the midpoint, return to menu, then Continue. Verify the safe spawn, fresh energy and nearby weapon. Reach the end marker and repeat Restart, Back to Menu, Continue and New Game, including rotation with an overlay open.
