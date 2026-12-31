@@ -13,7 +13,7 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 ## Reserved MVP slots
 | ID | Runtime path | Role / fallback |
 |---|---|---|
-| player-popek | public/assets/player/popek-sheet.png | Present; PR02 uses six locomotion poses. Generated player shape shares the gameplay body. |
+| player-popek | public/assets/player/popek-sheet.png | Present; all nine poses integrated. The procedural player is anchored to the independent gameplay body. |
 | projectile-dumbbell | public/assets/projectiles/dumbbell.png | Present; 64 × 64 px transparent sprite used for the PR03 pickup and throw. |
 | enemy-test | public/assets/enemies/test-mob-sheet.png | 256 × 256 px sheet; basic test mob; colored shape, no final species chosen |
 | item-steak | public/assets/items/steak.png | Integrated; 64 × 64 px RGBA energy pickup with a procedural fallback. |
@@ -29,7 +29,7 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 Menus/HUD/control labels and basic effects use code initially; no UI images required. A missing, corrupt or incompatible image must select a readable fallback without breaking startup or game state; log the asset ID once in development, not per frame. Validate sheet dimensions before registering animations. Missing music never blocks play. Fallbacks use the same origin, collision bodies, movement, timing, hit and pickup logic as real art. Validate missing-asset fallback and approved artwork when relevant to the current change; follow AGENTS.md for validation scope.
 
 ## Hero sheet
-APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. APPROVED file format: a transparent PNG measuring exactly 256 × 256 px. PR02 registers the first six poses using measured alpha rectangles in `src/assets.js`; the bottom-center anchor aligns each pose with the independent collision body. Final export geometry remains open. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
+APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells. APPROVED file format: a transparent PNG measuring exactly 256 × 256 px. The runtime registers all nine poses using measured alpha rectangles in `src/assets.js`. Frames align to the bottom of the independent collision body. Throw and hurt use offsets that center their footing when mirrored. Final export geometry remains open. Face right and mirror at runtime; shared ground baseline and registration, consistent scale, palette and transparent background.
 | Index | Pose |
 |---:|---|
 | 0 | idle |
@@ -42,6 +42,8 @@ APPROVED pose count: exactly 9, 3 columns x 3 rows, row-major, no reserved cells
 | 7 | hurt |
 | 8 | defeat |
 Air throw may reuse frame 6; run 8–12 FPS candidate. Do not rely on AI for exact grid alignment: review alpha, bounds, baseline, identity and crisp pixels before approval. Hitbox never derives from opaque sprite bounds. The current runtime PNG is provisional.
+
+The dumbbell, steak and Harnaś textures use measured alpha rectangles for the current 64 × 64 px exports so the visible art fits its display area. The runtime centers those rectangles on their existing pickup or projectile positions, preserving aspect ratio and independent collision geometry. Other usable dimensions display the full texture.
 
 ## Later assets (reserved conventions, not MVP deliverables)
 - player/super-kelton-sheet.png, original transformed hero; attack pose is a rush strike, not a dumbbell throw. Exact variant frames TBD.

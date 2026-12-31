@@ -53,7 +53,7 @@ function createParallax(scene) {
 }
 
 function loadHero(scene, visual, fallback) {
-  const { sheet } = assets[heroId];
+  const { sheet, anchor, poseAnchors } = assets[heroId];
   scene.load.once('complete', () => {
     const texture = scene.textures.get(heroId);
     const { width, height } = texture.getSourceImage();
@@ -62,7 +62,9 @@ function loadHero(scene, visual, fallback) {
       return;
     }
     for (const [name, bounds] of Object.entries(sheet.frames)) {
-      texture.add(name, 0, ...bounds);
+      const frame = texture.add(name, 0, ...bounds);
+      frame.customPivot = true;
+      [frame.pivotX, frame.pivotY] = poseAnchors[name] ?? anchor;
     }
     scene.anims.create({
       key: 'hero-run',
@@ -70,7 +72,7 @@ function loadHero(scene, visual, fallback) {
       frameRate: 10,
       repeat: -1,
     });
-    visual.setTexture(heroId, 'idle').setVisible(true);
+    visual.setTexture(heroId, scene.defeated ? 'defeat' : 'idle').setVisible(true);
     fallback.setVisible(false);
   });
   scene.load.image(heroId, assetUrl(heroId));
@@ -135,6 +137,8 @@ export function createWorld(parent, controls, events) {
         const spawn = this.combat.reset(id);
         this.player.body.reset(spawn.x, spawn.y);
         this.facing = 1;
+        this.defeated = false;
+        this.fallback.setDisplaySize(24, 37);
         this.visual.setAlpha(1);
         this.fallback.setAlpha(1);
         this.player.body.setAcceleration(0);
@@ -151,11 +155,24 @@ export function createWorld(parent, controls, events) {
           levelWidth - viewport.width);
         for (const { layer, factor } of this.layers) layer.tilePositionX = camera.scrollX * factor;
       },
+      endRun(result) {
+        if (result === 'defeat') {
+          this.defeated = true;
+          this.updateView();
+          // Keep the last pose visible at the bottom of the viewport after a fall.
+          const y = Math.min(this.player.body.bottom, viewport.height);
+          this.visual.setY(y).setAlpha(1);
+          this.visual.anims.stop();
+          if (this.visual.visible) this.visual.setFrame('defeat');
+          this.fallback.setY(y).setAlpha(1).setDisplaySize(37, 14);
+        }
+        events.terminal(result);
+      },
       update(_time, delta) {
         if (!running) return;
         const { body } = this.player;
         if (body.top > viewport.height + 36) {
-          events.terminal('defeat');
+          this.endRun('defeat');
           return;
         }
 
@@ -176,15 +193,19 @@ export function createWorld(parent, controls, events) {
         this.visual.setFlipX(this.facing < 0);
         const result = this.combat.update(body, this.facing, controls.takePress('attack'),
           Math.min(delta, 50) / 1000);
-        if (result) {
-          events.terminal(result);
-          return;
-        }
-        const alpha = this.combat.protected ? 0.55 : 1;
+        const alpha = this.combat.playerAlpha;
         this.visual.setAlpha(alpha);
         this.fallback.setAlpha(alpha);
+        if (result) {
+          this.endRun(result);
+          return;
+        }
         if (!this.visual.visible) return;
-        if (!grounded || body.velocity.y < 0) {
+        const pose = this.combat.pose;
+        if (pose) {
+          this.visual.anims.stop();
+          this.visual.setFrame(pose);
+        } else if (!grounded || body.velocity.y < 0) {
           this.visual.anims.stop();
           this.visual.setFrame(body.velocity.y < 0 ? 'jump-up' : 'jump-down');
         } else if (Math.abs(body.velocity.x) > 8) {
