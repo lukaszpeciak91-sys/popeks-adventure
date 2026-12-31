@@ -116,7 +116,22 @@ input { width: 52%; accent-color: #e8ba72; }
   align-items: center;
 }
 
-.play-header { top: 0.4rem; }
+.play-header {
+  top: 0.4rem;
+  justify-content: space-between;
+}
+
+.play-status {
+  min-width: 0;
+  padding: 0.25rem 0.4rem;
+  background: #101523df;
+  font-size: clamp(0.65rem, 3vmin, 0.9rem);
+}
+
+#energy {
+  width: clamp(2.5rem, 16vmin, 6rem);
+  accent-color: #b9f4ad;
+}
 
 #play-controls {
   bottom: 0.4rem;
@@ -136,7 +151,7 @@ input { width: 52%; accent-color: #e8ba72; }
 
 [data-control].held { background: #755940; }
 
-#play-paused {
+#play-paused, #play-terminal {
   position: absolute;
   inset: 0;
   display: grid;
@@ -145,3 +160,10 @@ input { width: 52%; accent-color: #e8ba72; }
 }
 
 #play:has(#play-paused:not([hidden])) .play-header { z-index: 1; }
+
+#play-terminal {
+  align-content: center;
+  gap: 0.65rem;
+}
+
+#play:has(#play-terminal:not([hidden])) .play-header { visibility: hidden; }

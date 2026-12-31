@@ -1,6 +1,6 @@
 const keys = new Map([
   ['ArrowLeft', 'left'], ['ArrowRight', 'right'],
-  ['ArrowUp', 'jump'], ['Space', 'jump'],
+  ['ArrowUp', 'jump'], ['Space', 'jump'], ['KeyX', 'attack'],
 ]);
 
 export function createControls(play, options) {
@@ -8,7 +8,7 @@ export function createControls(play, options) {
   const keyboard = new Map();
   const buttons = [...play.querySelectorAll('[data-control]')];
   let enabled = false;
-  let jumpPressed = false;
+  const pressedActions = new Set();
 
   function held(action) {
     return [...pointers.values(), ...keyboard.values()].includes(action);
@@ -21,7 +21,7 @@ export function createControls(play, options) {
   }
 
   function press(owners, id, action) {
-    if (action === 'jump' && !held('jump')) jumpPressed = true;
+    if ((action === 'jump' || action === 'attack') && !held(action)) pressedActions.add(action);
     owners.set(id, action);
     draw();
   }
@@ -54,11 +54,7 @@ export function createControls(play, options) {
 
   return {
     held,
-    takeJump() {
-      const pressed = jumpPressed;
-      jumpPressed = false;
-      return pressed;
-    },
+    takePress: action => pressedActions.delete(action),
     setEnabled(value) {
       enabled = value;
       if (value) return;
@@ -69,7 +65,7 @@ export function createControls(play, options) {
       }
       pointers.clear();
       keyboard.clear();
-      jumpPressed = false;
+      pressedActions.clear();
       draw();
     },
   };

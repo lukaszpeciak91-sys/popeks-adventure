@@ -1,4 +1,5 @@
 import './style.css';
+import { levelEntry } from './config.js';
 import { createAudio } from './audio.js';
 import { observeLifecycle, toggleFullscreen } from './lifecycle.js';
 import { createStorage } from './storage.js';
@@ -23,16 +24,42 @@ const play = byId('play');
 const paused = byId('play-paused');
 const resume = byId('resume');
 const controls = createControls(play, options);
-const world = createWorld(byId('world'), controls);
+const terminalPanel = byId('play-terminal');
+const restart = byId('restart');
+const saveStatus = byId('save-status');
+const energy = byId('energy');
+const weapon = byId('weapon');
 let playing = false;
 let active = false;
 let interrupted = false;
+let terminal = false;
+let checkpoint = levelEntry.checkpointId;
+
+const world = createWorld(byId('world'), controls, {
+  status(percent, armed) {
+    energy.value = percent;
+    weapon.textContent = armed ? 'Armed' : 'Unarmed';
+  },
+  checkpoint(id) {
+    checkpoint = id;
+    saveStatus.textContent = storage.saveCheckpoint() ? '' : 'Progress could not be saved.';
+  },
+  sound: name => audio.play(name),
+  terminal(result) {
+    audio.play(result);
+    terminal = true;
+    byId('terminal-title').textContent = result === 'finish' ? 'Level Complete' : 'Defeated';
+    syncPlay();
+    restart.focus({ preventScroll: true });
+  },
+});
 
 function syncPlay() {
-  const running = playing && active && !interrupted;
+  const running = playing && active && !interrupted && !terminal;
   controls.setEnabled(running);
   byId('play-controls').hidden = !running;
-  paused.hidden = !interrupted;
+  paused.hidden = !playing || !interrupted || terminal;
+  terminalPanel.hidden = !playing || !terminal;
   resume.disabled = !active;
   world.setActive(running);
   audio.setActive(active && !interrupted);
@@ -42,7 +69,7 @@ const lifecycle = observeLifecycle({
   area,
   onChange({ portrait, active: available, rotated, fullscreen: element, size }) {
     active = available;
-    if (playing && (!active || rotated)) interrupted = true;
+    if (playing && !terminal && (!active || rotated)) interrupted = true;
     stage.hidden = portrait;
     rotate.hidden = !portrait;
     if (!portrait) {
@@ -70,7 +97,8 @@ function show(name) {
   panels.forEach(panel => { panel.hidden = panel.id !== name; });
   playing = name === 'play';
   interrupted = playing && !active;
-  world.setPlaying(playing);
+  terminal = false;
+  if (playing) world.reset(checkpoint);
   syncPlay();
   audio.setTrack(name === 'play' ? 'music-test' : 'music-menu');
   if (name === 'menu') refreshSave();
@@ -83,13 +111,16 @@ byId('new-game').addEventListener('click', () => {
   if (status === 'valid' && !window.confirm('Replace your saved progress with a new game?')) return;
   if (status === 'invalid' && !window.confirm('Replace the unreadable save with a new game?')) return;
   const saved = status !== 'unavailable' && storage.saveEntry();
-  byId('save-status').textContent = saved ? '' : 'Progress could not be saved.';
+  checkpoint = levelEntry.checkpointId;
+  saveStatus.textContent = saved ? '' : 'Progress could not be saved.';
   show('play');
 }, options);
 
 continueButton.addEventListener('click', () => {
-  if (refreshSave().status !== 'valid') return;
-  byId('save-status').textContent = '';
+  const save = refreshSave();
+  if (save.status !== 'valid') return;
+  checkpoint = save.value.checkpointId;
+  saveStatus.textContent = '';
   show('play');
 }, options);
 
@@ -97,6 +128,15 @@ byId('options-button').addEventListener('click', () => show('options'), options)
 for (const button of app.querySelectorAll('[data-menu]')) {
   button.addEventListener('click', () => show('menu'), options);
 }
+
+restart.addEventListener('click', () => {
+  if (!playing || !terminal || !active) return;
+  terminal = false;
+  interrupted = false;
+  world.reset(checkpoint);
+  syncPlay();
+  play.focus({ preventScroll: true });
+}, options);
 
 resume.addEventListener('click', () => {
   if (!playing || !active) return;

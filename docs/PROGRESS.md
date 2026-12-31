@@ -46,3 +46,15 @@
 - On Android Chrome and iPhone Safari, check steering and braking, simultaneous direction and jump, jump release, stable landings and return to entry after a fall.
 - Cross the gaps and reach the end marker. Check camera following, parallax and bounds while moving both ways.
 - Rotate or background the app while holding a control. Verify that play stays paused until Resume and no old input carries through. Check Back to Menu and Continue.
+
+## MVP-PR03 — Combat & Survival
+
+- Added dumbbell pickups and throws (ATTACK or X), a patrol mob, weapon loss and contact protection, active-play energy drain, and steak and Harnaś pickups. Both owner-supplied 64 × 64 RGBA food PNGs now load through the canonical catalog IDs. Procedural graphics remain available when either file is missing.
+- The midpoint extends the PR01 save format. Restart and Continue spawn at the latest checkpoint with full energy, no weapon, and a nearby dumbbell. Falling, lethal contact, or zero energy triggers defeat. The end marker completes the run. Both terminal screens offer Restart and Back to Menu.
+- Audit: audio initialization and playback failures are contained, including when a browser rejects an operation synchronously. Local validation passed for the existing tests, production build, focused audio fault checks, canonical loader registration, pickup texture selection, and byte-for-byte copies of both food PNGs in the build. Vite reported the existing Phaser bundle-size advisory. Browser and physical-device acceptance remain pending.
+
+### Owner acceptance
+
+- On Android Chrome and iPhone Safari, collect and throw the dumbbell while moving and jumping. Verify that throws defeat the mob, armed contact removes the weapon, and sustained contact causes defeat once temporary invulnerability expires.
+- Check energy drain during play and freezing during interruption and on terminal screens. Collect both foods, run out of energy, fall, and restart.
+- Reach the midpoint, return to menu, then Continue. Verify the safe spawn, fresh energy and nearby weapon. Reach the end marker and repeat Restart, Back to Menu, Continue and New Game, including rotation with an overlay open.

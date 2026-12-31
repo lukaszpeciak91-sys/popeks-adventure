@@ -1,6 +1,6 @@
 # Asset contract
 
-The runtime paths and stable IDs below are the MVP integration contract. Creative approval of actual artwork and numeric dimensions is separate. The hero and dumbbell PNGs are present. Other slots remain missing; folder markers are not assets.
+The runtime paths and stable IDs below are the MVP integration contract. Creative approval of actual artwork and numeric dimensions is separate. The hero, dumbbell, steak and Harnaś PNGs are present. Other slots remain missing. Folder markers do not supply runtime assets.
 
 ## Formats and paths
 - PNG (lossless, alpha where needed) for pixel-art sprites, tiles and backgrounds. Nearest-neighbor rendering; no JPEG or lossy WebP. Lossless WebP may be considered later for large backgrounds only if measured savings warrant it; do not convert approved originals without permission.
@@ -14,10 +14,10 @@ The runtime paths and stable IDs below are the MVP integration contract. Creativ
 | ID | Runtime path | Role / fallback |
 |---|---|---|
 | player-popek | public/assets/player/popek-sheet.png | Present; PR02 uses six locomotion poses. Generated player shape shares the gameplay body. |
-| projectile-dumbbell | public/assets/projectiles/dumbbell.png | Present; 64 × 64 px transparent sprite reserved for PR03. |
+| projectile-dumbbell | public/assets/projectiles/dumbbell.png | Present; 64 × 64 px transparent sprite used for the PR03 pickup and throw. |
 | enemy-test | public/assets/enemies/test-mob-sheet.png | 256 × 256 px sheet; basic test mob; colored shape, no final species chosen |
-| item-steak | public/assets/items/steak.png | Energy pickup; colored icon |
-| item-harnas | public/assets/items/harnas.png | Energy pickup; colored icon |
+| item-steak | public/assets/items/steak.png | Integrated; 64 × 64 px RGBA energy pickup with a procedural fallback. |
+| item-harnas | public/assets/items/harnas.png | Integrated; 64 × 64 px RGBA energy pickup with a procedural fallback. |
 | terrain-test | public/assets/tilesets/test-tiles.png | Optional graybox skin; drawn blocks |
 | background-test-sky | public/assets/backgrounds/test-sky.png | Optional; flat sky |
 | background-test-far | public/assets/backgrounds/test-far.png | Optional; drawn distant silhouettes |
