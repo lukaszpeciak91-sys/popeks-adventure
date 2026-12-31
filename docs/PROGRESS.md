@@ -58,3 +58,14 @@
 - On Android Chrome and iPhone Safari, collect and throw the dumbbell while moving and jumping. Verify that throws defeat the mob, armed contact removes the weapon, and sustained contact causes defeat once temporary invulnerability expires.
 - Check energy drain during play and freezing during interruption and on terminal screens. Collect both foods, run out of energy, fall, and restart.
 - Reach the midpoint, return to menu, then Continue. Verify the safe spawn, fresh energy and nearby weapon. Reach the end marker and repeat Restart, Back to Menu, Continue and New Game, including rotation with an overlay open.
+
+## MVP-PR04 — Asset Integration & MVP Polish
+
+- Integrated the throw, hurt and defeat poses from the existing hero sheet using measured frame bounds and footing anchors. Throw and hurt use the existing active-play countdowns. The defeat pose appears with the terminal overlay, including at the viewport edge after a fall.
+- Protection alternates full and partial opacity twice per second on the hero sprite and procedural fallback. Full opacity returns on expiry or reset. Damage and movement rules are unchanged.
+- The dumbbell, steak and Harnaś now scale from their visible bounds and stay centered on their existing positions. The source PNGs and gameplay collision geometry are unchanged.
+- Local validation: `npm test` and `npm run build` passed. Vite reported the existing Phaser bundle-size advisory. The built PNGs match the source files byte for byte.
+
+### Owner acceptance
+
+- On Android Chrome and iPhone Safari, play the test level from entry to finish. Check movement, jump, simultaneous touch input, standing and air throws, hurt and protection feedback, energy pickups, defeat and restart, checkpoint and Continue, repeated menu navigation, rotation, fullscreen and audio settings. Physical-device acceptance is pending.

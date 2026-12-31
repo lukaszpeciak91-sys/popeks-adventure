@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { assetUrl } from './assets.js';
+import { assets, assetUrl } from './assets.js';
 import { checkpointId, combat, levelEntry } from './config.js';
 
 const spawns = {
@@ -35,7 +35,8 @@ function drawItem(scene, id, x, y, width, height, color) {
   const image = scene.add.image(x, y, '__MISSING').setVisible(false);
   function useTexture() {
     if (image.texture.key === id || !scene.textures.exists(id)) return;
-    image.setTexture(id);
+    const texture = scene.textures.get(id);
+    image.setTexture(id, texture.has('art') ? 'art' : undefined);
     image.setScale(Math.min(width / image.width, height / image.height));
     image.setVisible(shape.visible);
     shape.setVisible(false);
@@ -85,11 +86,19 @@ export function createCombat(scene, events) {
   let displayedEnergy;
   let displayedWeapon;
 
+  const itemIds = new Set(pickups.map(item => item.id));
   scene.load.once('complete', () => {
+    for (const id of itemIds) {
+      if (!scene.textures.exists(id)) continue;
+      const texture = scene.textures.get(id);
+      const { width, height, bounds } = assets[id].art;
+      const source = texture.getSourceImage();
+      if (source.width === width && source.height === height) texture.add('art', 0, ...bounds);
+    }
     for (const item of pickups) item.art.useTexture();
     for (const projectile of projectiles) projectile.art.useTexture();
   });
-  for (const id of new Set(pickups.map(item => item.id))) {
+  for (const id of itemIds) {
     scene.load.image(id, assetUrl(id));
   }
 
@@ -119,8 +128,14 @@ export function createCombat(scene, events) {
       publish();
       return spawns[id];
     },
-    get protected() {
-      return protection > 0;
+    get pose() {
+      if (protection > combat.protectionTime - 0.24) return 'hurt';
+      if (cooldown > combat.throwCooldown - 0.16) return 'throw';
+    },
+    get playerAlpha() {
+      if (protection === 0) return 1;
+      const elapsed = combat.protectionTime - protection;
+      return Math.floor(elapsed * 4) % 2 === 0 ? 1 : 0.55;
     },
     update(body, facing, attack, seconds) {
       energy = Math.max(0, energy - combat.energyDrain * seconds);
