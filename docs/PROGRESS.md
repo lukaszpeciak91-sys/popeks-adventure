@@ -74,3 +74,9 @@
 
 - Implemented live-run suspension and checkpoint fallback, plus the approved grounded run animation and nonlethal recoil. See [MVP-PR05](MVP-PR05.md) for the continuation rules and owner acceptance checklist. Physical-device acceptance is pending.
 - Local validation: `npm test` and `npm run build` passed. Vite reported the existing large-chunk advisory. A focused check with simulated UI, storage and lifecycle events verified live Continue, interruption Resume, overwrite confirmation, terminal Restart and checkpoint fallback.
+
+## Recovery-01 — Failed physical MVP acceptance (2026-12-31)
+
+- Owner ran main (05504b8) locally through Termux/Vite on Android Chrome. HTML menu and HUD appeared; world, hero and platforms did not render, and energy did not drain. The menu and fullscreen placement also failed owner visual expectations. MVP physical acceptance: FAILED, not complete.
+- Static recovery audit identified a Phaser 3.90.0 scene registration defect: custom top-level functions on the scene config object are not copied onto the actual Scene (resetRun fails in create). Expected runtime TypeError has not yet been captured on device.
+- Targeted recovery scope and device-before-merge acceptance gate: [RECOVERY-01](RECOVERY-01.md). No code fix or new validation performed yet.
