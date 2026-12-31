@@ -1,0 +1,10 @@
+# MVP-PR04 — Asset Integration & MVP Polish
+Build on merged PR03. Follow AGENTS.md Lean Execution Protocol. Complete the existing test-level MVP, not production levels.
+
+- Integrate THROW, HURT and DEFEAT from the existing 256×256 hero sheet using verified frame rectangles and stable visual anchors. Keep collision independent; preserve locomotion and fallback. Report ambiguous art rather than modifying binaries. Make attack/hurt poses readable without blocking movement or input; terminal defeat pose must not delay navigation.
+- Replace constant protection opacity with classic retro blinking derived from the existing active-play protection countdown, without another timer. Use a gentle cadence (provisional two cycles per second), retain partial visibility, restore full opacity on expiry/reset. Apply to sprite and fallback. Do not change damage rules.
+- Inspect existing dumbbell, steak and Harnaś integration, visual scale and anchors. Correct demonstrated defects only. Keep the procedural test mob and graybox unless approved art is already supplied.
+- Preserve pointer ownership, simultaneous controls, safe-area layout, camera bounds, pause/resume, terminal overlays, checkpoint and audio failure isolation. Fix concrete regressions; no speculative rewrites. Camera smoothing, jump tuning and control ergonomics remain subject to owner feedback.
+- Run relevant existing tests once and one final local build. New tests only for critical stable contracts or confirmed regressions. No broad browser automation, Actions, deployment or binary changes.
+- Update affected progress/asset docs. Open Draft PR targeting main, do not merge. Report source/build evidence separately from physical acceptance.
+- Owner acceptance after a playable build is available: Android Chrome and iPhone Safari, complete entry-to-finish loop, movement/jump/attack, protection feedback, energy pickups, defeat/restart, checkpoint/Continue, repeated menu navigation, rotation/fullscreen and audio settings. Do not claim physical pass or tune gameplay without feedback. Stop for audit.
