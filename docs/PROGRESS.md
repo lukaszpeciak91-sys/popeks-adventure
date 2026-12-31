@@ -77,6 +77,13 @@
 
 ## Recovery-01 — Failed physical MVP acceptance (2026-12-31)
 
-- Owner ran main (05504b8) locally through Termux/Vite on Android Chrome. HTML menu and HUD appeared; world, hero and platforms did not render, and energy did not drain. The menu and fullscreen placement also failed owner visual expectations. MVP physical acceptance: FAILED, not complete.
+- Owner ran main (05504b8) locally through Termux/Vite on Android Chrome. HTML menu and HUD appeared; world, hero and platforms did not render, and energy did not drain. The menu and fullscreen placement also failed owner visual expectations. MVP physical acceptance failed.
 - Static recovery audit identified a Phaser 3.90.0 scene registration defect: custom top-level functions on the scene config object are not copied onto the actual Scene (resetRun fails in create). Expected runtime TypeError has not yet been captured on device.
-- Targeted recovery scope and device-before-merge acceptance gate: [RECOVERY-01](RECOVERY-01.md). No code fix or new validation performed yet.
+- Targeted recovery scope and device-before-merge acceptance gate: [RECOVERY-01](RECOVERY-01.md).
+
+## Recovery-01 — Implementation pending physical acceptance
+
+- Registered the existing world as a Phaser Scene subclass following Justimania and Kłusoczłek. The menu enables play after scene creation and reports initialization failure. New Game confirms replacement of a suspended run, midpoint save or unreadable save.
+- Adapted the NEPAHU menu hierarchy, fullscreen icon and button feedback to the native HTML menu and touch HUD.
+- Local validation: `npm test` and `npm run build` passed. Vite reported the existing large-chunk advisory. A fresh landscape Chromium session rendered the world after New Game, drained energy, rendered a keyboard jump, froze energy in the menu and resumed the live run with Continue. The page reported no uncaught exceptions or console errors during the smoke check.
+- Owner acceptance is pending on physical Android Chrome and iPhone Safari. Follow the [RECOVERY-01 acceptance gate](RECOVERY-01.md#acceptance-gate--execution).

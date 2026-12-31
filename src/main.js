@@ -11,6 +11,8 @@ const app = byId('app');
 const area = byId('safe-area');
 const stage = byId('stage');
 const rotate = byId('rotate');
+const newGame = byId('new-game');
+const worldStatus = byId('world-status');
 const continueButton = byId('continue');
 const fullscreen = byId('fullscreen');
 const menuStatus = byId('menu-status');
@@ -33,9 +35,18 @@ let playing = false;
 let active = false;
 let interrupted = false;
 let run = 'empty';
+let worldReady = false;
 let checkpoint = levelEntry.checkpointId;
 
 const world = createWorld(byId('world'), controls, {
+  ready() {
+    worldReady = true;
+    worldStatus.textContent = '';
+    refreshSave();
+  },
+  failed() {
+    worldStatus.textContent = 'The game could not start. Reload to try again.';
+  },
   status(percent, armed) {
     energy.value = percent;
     weapon.textContent = armed ? 'Armed' : 'Unarmed';
@@ -78,14 +89,16 @@ const lifecycle = observeLifecycle({
       world.resize();
     }
     const expanded = element === app;
-    fullscreen.textContent = expanded ? 'Exit Fullscreen' : 'Fullscreen';
+    fullscreen.setAttribute('aria-pressed', String(expanded));
+    fullscreen.title = expanded ? 'Exit Fullscreen' : 'Enter Fullscreen';
     syncPlay();
   },
 });
 
 function refreshSave() {
   const save = storage.readSave();
-  continueButton.disabled = run !== 'live' && save.status !== 'valid';
+  newGame.disabled = !worldReady;
+  continueButton.disabled = !worldReady || (run !== 'live' && save.status !== 'valid');
   menuStatus.textContent = {
     unavailable: 'Save storage is unavailable.',
     invalid: 'Saved progress cannot be restored.',
@@ -111,20 +124,26 @@ function resetRun(id) {
   world.reset(checkpoint);
 }
 
-byId('new-game').addEventListener('click', () => {
-  const { status } = refreshSave();
-  const confirmation = run === 'live' ? 'Replace your current run with a new game?' : {
-    valid: 'Replace your saved progress with a new game?',
-    invalid: 'Replace the unreadable save with a new game?',
-  }[status];
+newGame.addEventListener('click', () => {
+  if (!worldReady) return;
+  const { status, value } = refreshSave();
+  let confirmation;
+  if (run === 'live') {
+    confirmation = 'Start a new game and discard your current run?';
+  } else if (status === 'invalid') {
+    confirmation = 'Replace the unreadable save with a new game?';
+  } else if (status === 'valid' && value.checkpointId !== levelEntry.checkpointId) {
+    confirmation = 'Start a new game and replace your saved checkpoint?';
+  }
   if (confirmation && !window.confirm(confirmation)) return;
+  resetRun(levelEntry.checkpointId);
   const saved = status !== 'unavailable' && storage.saveEntry();
   saveStatus.textContent = saved ? '' : 'Progress could not be saved.';
-  resetRun(levelEntry.checkpointId);
   show('play');
 }, options);
 
 continueButton.addEventListener('click', () => {
+  if (!worldReady) return;
   if (run !== 'live') {
     const save = refreshSave();
     if (save.status !== 'valid') return;
