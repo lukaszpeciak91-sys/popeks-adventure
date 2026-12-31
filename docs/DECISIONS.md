@@ -31,5 +31,7 @@ Status legend: APPROVED = user explicitly accepted; WORKING = agreed direction o
 | D025 | APPROVED | Start unarmed. Collect a dumbbell to unlock unlimited throwing. A hit while armed removes the weapon and grants temporary invulnerability. A hit while unarmed causes defeat. |
 | D026 | APPROVED | Energy drains over time. Running out causes defeat. Steak and Harnaś pickups restore energy. |
 | D027 | APPROVED | Future power-ups and mounts follow Adventure Island-inspired principles. Exact mechanics and assets remain OPEN. |
+| D028 | APPROVED | Back to Menu suspends a live run in memory. Continue prioritizes that run in the current page and uses the checkpoint save after reload or a terminal run. New Game requires confirmation before replacing a live run. |
+| D029 | APPROVED | Use the existing run animation during active grounded play, including while stationary. Nonlethal mob contact applies subtle recoil. Recoil tuning remains provisional. |
 
 No numeric gameplay constants, asset dimensions, level orders or hosting are final until approved. Repository docs are the source of truth; tracker is for work status.

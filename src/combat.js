@@ -200,6 +200,9 @@ export function createCombat(scene, events) {
         if (!armed) return 'defeat';
         armed = false;
         protection = combat.protectionTime;
+        const away = body.center.x <= mob.x ? -1 : 1;
+        body.setAccelerationX(0);
+        body.setVelocity(away * combat.recoilSpeed, Math.min(body.velocity.y, -combat.recoilHopSpeed));
         publish();
         events.sound('hurt');
       }

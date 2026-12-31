@@ -86,9 +86,14 @@ export function createWorld(parent, controls, events) {
 
   function sync() {
     if (!scene) return;
-    if (running) scene.physics.world.resume();
-    else scene.physics.world.pause();
-    scene.visual.anims.timeScale = running ? 1 : 0;
+    if (running) {
+      scene.physics.world.resume();
+      scene.anims.resumeAll();
+    } else {
+      scene.physics.world.pause();
+      scene.anims.pauseAll();
+      scene.player.body.setAccelerationX(0);
+    }
   }
 
   const game = new Phaser.Game({
@@ -208,11 +213,8 @@ export function createWorld(parent, controls, events) {
         } else if (!grounded || body.velocity.y < 0) {
           this.visual.anims.stop();
           this.visual.setFrame(body.velocity.y < 0 ? 'jump-up' : 'jump-down');
-        } else if (Math.abs(body.velocity.x) > 8) {
-          this.visual.play('hero-run', true);
         } else {
-          this.visual.anims.stop();
-          this.visual.setFrame('idle');
+          this.visual.play('hero-run', true);
         }
       },
     },
@@ -224,6 +226,7 @@ export function createWorld(parent, controls, events) {
       scene?.resetRun(id);
     },
     setActive(value) {
+      if (running === value) return;
       running = value;
       sync();
     },
