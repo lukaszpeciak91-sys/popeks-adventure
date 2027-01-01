@@ -1,6 +1,6 @@
 # RECOVERY-01 — Restore playable MVP and menu quality
 
-Status: recovery changes implemented and awaiting physical owner acceptance after merged MVP-PR05 failed on device. Android Chrome + Termux/Vite, main commit 05504b8: menu and game HUD render, but no world/player/platforms, no energy drain. Desktop/unit/build reports from previous PRs are not physical acceptance. MVP is NOT accepted.
+Status: recovery changes implemented. The owner subsequently confirmed visible hero and terrain and working energy drain on Android Chrome. Full device acceptance remains open. See [MVP-PR07](MVP-PR07.md) for the current acceptance gate. The original failure followed merged MVP-PR05. Android Chrome + Termux/Vite, main commit 05504b8: menu and game HUD render, but no world/player/platforms, no energy drain. Desktop/unit/build reports from previous PRs are not physical acceptance. MVP is NOT accepted.
 
 ## P0 — Confirmed source defect: Phaser scene registration
 

@@ -125,7 +125,7 @@ export function createWorld(parent, controls, events) {
         this.add.rectangle(x + width / 2, y + 2, width, 4, 0xaebaad);
       }
       this.add.rectangle(1400, 165, 4, 46, 0xf3db95);
-      this.add.text(1406, 142, 'END', { fontFamily: 'monospace', fontSize: '14px' })
+      this.add.text(1406, 142, 'META', { fontFamily: 'monospace', fontSize: '14px' })
         .setBackgroundColor('#293a48').setPadding(4, 2);
 
       this.player = this.add.rectangle(0, 0, bodySize.width, bodySize.height)
@@ -138,7 +138,7 @@ export function createWorld(parent, controls, events) {
       this.visual = this.add.sprite(0, 0, '__MISSING')
         .setOrigin(...assets[heroId].anchor).setScale(0.58).setVisible(false);
 
-      this.combat = createCombat(this, events);
+      this.combat = createCombat(this, events, terrain);
       scene = this;
       this.resetRun(spawnId);
       sync();

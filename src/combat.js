@@ -48,6 +48,10 @@ function drawItem(scene, id, x, y, width, height, color) {
       shape.setPosition(nextX, nextY);
       image.setPosition(nextX, nextY);
     },
+    setRotation(angle) {
+      shape.setRotation(angle);
+      image.setRotation(angle);
+    },
     setVisible(value) {
       const loaded = image.texture.key === id;
       shape.setVisible(value && !loaded);
@@ -60,7 +64,32 @@ function drawItem(scene, id, x, y, width, height, color) {
   };
 }
 
-export function createCombat(scene, events) {
+// Sweep the unrotated hitbox by treating its center as a point and expanding the obstacle.
+function impactTime(shot, nextX, nextY, area) {
+  const halfWidth = projectileSize.width / 2;
+  const halfHeight = projectileSize.height / 2;
+  const dx = nextX - shot.x;
+  const dy = nextY - shot.y;
+  let enter = 0;
+  let exit = 1;
+
+  for (const [start, delta, min, max] of [
+    [shot.x, dx, area.left - halfWidth, area.right + halfWidth],
+    [shot.y, dy, area.top - halfHeight, area.bottom + halfHeight],
+  ]) {
+    if (delta === 0) {
+      if (start < min || start > max) return Infinity;
+      continue;
+    }
+    const first = (min - start) / delta;
+    const second = (max - start) / delta;
+    enter = Math.max(enter, Math.min(first, second));
+    exit = Math.min(exit, Math.max(first, second));
+  }
+  return enter <= exit ? enter : Infinity;
+}
+
+export function createCombat(scene, events, terrain) {
   const pickups = pickupLayout.map(item => ({
     ...item,
     area: new Rectangle(item.x - 10, item.y - 13, 20, 26),
@@ -68,14 +97,14 @@ export function createCombat(scene, events) {
   }));
   const mob = scene.add.rectangle(patrol.start, patrol.bottom - 12, 26, 24, 0xbc6caa)
     .setStrokeStyle(2, 0x65375f);
-  const marker = scene.add.text(752, 139, 'SAVE', { fontFamily: 'monospace', fontSize: '12px' })
+  const marker = scene.add.text(752, 139, 'ZAPIS', { fontFamily: 'monospace', fontSize: '12px' })
     .setBackgroundColor('#293a48').setPadding(3, 2);
   const checkpointArea = new Rectangle(744, 156, 100, 36);
   const finishArea = new Rectangle(1394, 136, 24, 52);
   const playerArea = new Rectangle();
   const damageArea = new Rectangle();
   const mobArea = new Rectangle();
-  const sweep = new Rectangle();
+  const bounds = scene.physics.world.bounds;
   const projectiles = [];
   let checkpoint;
   let energy;
@@ -160,7 +189,14 @@ export function createCombat(scene, events) {
         const y = body.center.y - 4;
         const { width, height } = projectileSize;
         const art = drawItem(scene, 'projectile-dumbbell', x, y, width + 4, height + 4, 0xd7e3ef);
-        projectiles.push({ art, x, y, facing, time: combat.projectileLifetime });
+        projectiles.push({
+          art, x, y,
+          vx: facing * combat.projectileSpeed,
+          vy: -combat.projectileLiftSpeed,
+          spin: facing * combat.projectileSpin,
+          angle: 0,
+          time: combat.projectileLifetime,
+        });
         cooldown = combat.throwCooldown;
         events.sound('throw');
       }
@@ -176,22 +212,30 @@ export function createCombat(scene, events) {
       for (let index = projectiles.length - 1; index >= 0; index--) {
         const shot = projectiles[index];
         const elapsed = Math.min(seconds, shot.time);
-        const nextX = shot.x + shot.facing * combat.projectileSpeed * elapsed;
-        const { width, height } = projectileSize;
-        sweep.setTo(Math.min(shot.x, nextX) - width / 2, shot.y - height / 2,
-          Math.abs(nextX - shot.x) + width, height);
-        const hit = mob.visible && intersects(mobArea, sweep);
-        if (hit) {
+        const nextX = shot.x + shot.vx * elapsed;
+        const nextY = shot.y + (shot.vy + combat.projectileGravity * elapsed / 2) * elapsed;
+        let terrainImpact = Infinity;
+        for (const block of terrain.getChildren()) {
+          terrainImpact = Math.min(terrainImpact, impactTime(shot, nextX, nextY, block.body));
+        }
+        const mobImpact = mob.visible ? impactTime(shot, nextX, nextY, mobArea) : Infinity;
+        if (mobImpact < terrainImpact) {
           mob.setVisible(false);
           events.sound('hit');
         }
+
         shot.time -= elapsed;
-        if (hit || shot.time <= 0) {
+        if (Math.min(terrainImpact, mobImpact) <= 1 || shot.time <= 0 ||
+            !bounds.contains(nextX, nextY)) {
           shot.art.destroy();
           projectiles.splice(index, 1);
         } else {
           shot.x = nextX;
-          shot.art.setPosition(nextX, shot.y);
+          shot.y = nextY;
+          shot.vy += combat.projectileGravity * elapsed;
+          shot.angle += shot.spin * elapsed;
+          shot.art.setPosition(nextX, nextY);
+          shot.art.setRotation(shot.angle);
         }
       }
 

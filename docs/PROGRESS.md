@@ -81,9 +81,16 @@
 - Static recovery audit identified a Phaser 3.90.0 scene registration defect: custom top-level functions on the scene config object are not copied onto the actual Scene (resetRun fails in create). Expected runtime TypeError has not yet been captured on device.
 - Targeted recovery scope and device-before-merge acceptance gate: [RECOVERY-01](RECOVERY-01.md).
 
-## Recovery-01 — Implementation pending physical acceptance
+## Recovery-01 — Implementation and Android retest
 
 - Registered the existing world as a Phaser Scene subclass following Justimania and Kłusoczłek. The menu enables play after scene creation and reports initialization failure. New Game confirms replacement of a suspended run, midpoint save or unreadable save.
 - Adapted the NEPAHU menu hierarchy, fullscreen icon and button feedback to the native HTML menu and touch HUD.
 - Local validation: `npm test` and `npm run build` passed. Vite reported the existing large-chunk advisory. A fresh landscape Chromium session rendered the world after New Game, drained energy, rendered a keyboard jump, froze energy in the menu and resumed the live run with Continue. The page reported no uncaught exceptions or console errors during the smoke check.
-- Owner acceptance is pending on physical Android Chrome and iPhone Safari. Follow the [RECOVERY-01 acceptance gate](RECOVERY-01.md#acceptance-gate--execution).
+- The owner reported visible hero and terrain and working energy drain on Android Chrome after recovery. Full physical acceptance and iPhone Safari remain pending.
+
+## MVP-PR07 — Arcade throw and Polish player experience
+
+- Dumbbells now arc and spin during active play and stop at the first terrain or mob impact. Throw tuning remains provisional.
+- The player interface uses Polish. A native modal confirms replacement of a suspended run, a saved midpoint or an unreadable save.
+- Local validation: `npm test` and `npm run build` passed. Vite reported the existing large-chunk advisory. A focused landscape Chromium smoke on the production build verified Polish menu labels, fresh start without a prompt, Cancel and Escape with preserved progress, one reset on confirmation, a curved rotating throw, mob and terrain impacts, and live Continue after pausing. No uncaught page exceptions were reported.
+- Owner acceptance remains pending on physical Android Chrome and iPhone Safari. See [MVP-PR07](MVP-PR07.md#scope-and-validation).

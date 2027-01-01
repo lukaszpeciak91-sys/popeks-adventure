@@ -58,13 +58,13 @@ export async function toggleFullscreen(element, doc = document, screenInfo = scr
     }
     await element.requestFullscreen();
   } catch {
-    return 'Fullscreen is unavailable. You can play in the browser.';
+    return 'Pełny ekran jest niedostępny. Możesz grać w oknie przeglądarki.';
   }
 
   try {
     await screenInfo.orientation.lock('landscape');
   } catch {
-    return 'Rotate your device manually if needed.';
+    return 'W razie potrzeby obróć urządzenie ręcznie.';
   }
   return '';
 }

@@ -17,7 +17,7 @@ Status legend: APPROVED = user explicitly accepted; WORKING = agreed direction o
 | D011 | APPROVED | Public repository created by owner. |
 | D012 | WORKING | No custom Actions at foundation; local build/test preferred due to account allowance history. |
 | D013 | OPEN | Exact touch layout and timing, physics tuning, invulnerability duration, stage progression, save granularity and art dimensions. |
-| D014 | OPEN | Hosting/deployment validation, player-facing language, final content and music delivery optimization. |
+| D014 | OPEN | Hosting/deployment validation, final content and music delivery optimization. |
 | D015 | APPROVED | Exactly nine hero poses on a 256 × 256 px PNG sheet with a 3 × 3 grid. The dumbbell is a separate image. Final sheet not yet approved. |
 | D016 | APPROVED | MVP: one test platforming level with one basic mob; movement/jump/throw, core collision, pickups/energy and restart. Missing artwork uses functional placeholders. |
 | D017 | APPROVED | Main menu: New Game, Continue, Fullscreen, Options; independent SFX and music volume. Fullscreen control not on play HUD. |
@@ -33,5 +33,8 @@ Status legend: APPROVED = user explicitly accepted; WORKING = agreed direction o
 | D027 | APPROVED | Future power-ups and mounts follow Adventure Island-inspired principles. Exact mechanics and assets remain OPEN. |
 | D028 | APPROVED | Back to Menu suspends a live run in memory. Continue prioritizes that run in the current page and uses the checkpoint save after reload or a terminal run. New Game requires confirmation before replacing a live run. |
 | D029 | APPROVED | Use the existing run animation during active grounded play, including while stationary. Nonlethal mob contact applies subtle recoil. Recoil tuning remains provisional. |
+
+| D030 | APPROVED | Use Polish player-facing copy and a native in-game New Game confirmation for an active suspended run, a saved midpoint or an unreadable save. Keep the title Popek's Adventure. |
+| D031 | APPROVED | Dumbbell throws follow a shorter ballistic arc with visual spin and stop on the first terrain or enemy impact. Throw tuning remains provisional. |
 
 No numeric gameplay constants, asset dimensions, level orders or hosting are final until approved. Repository docs are the source of truth; tracker is for work status.
