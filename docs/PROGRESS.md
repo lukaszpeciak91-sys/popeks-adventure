@@ -94,3 +94,22 @@
 - The player interface uses Polish. A native modal confirms replacement of a suspended run, a saved midpoint or an unreadable save.
 - Local validation: `npm test` and `npm run build` passed. Vite reported the existing large-chunk advisory. A focused landscape Chromium smoke on the production build verified Polish menu labels, fresh start without a prompt, Cancel and Escape with preserved progress, one reset on confirmation, a curved rotating throw, mob and terrain impacts, and live Continue after pausing. No uncaught page exceptions were reported.
 - Owner acceptance remains pending on physical Android Chrome and iPhone Safari. See [MVP-PR07](MVP-PR07.md#scope-and-validation).
+
+## LEVEL01-PR08 — Chełmiec
+
+- Implemented the authored road, one-way ledges, layered Chełmiec art, midpoint
+  and three enemy behaviors. The locked Złomiara arena opens after five valid
+  hits and collecting Mr Max outside Groszek completes the stage.
+- Preserved the PR07 controls, throw, damage, energy and live Continue. Existing
+  entry and midpoint records load into the corresponding Chełmiec locations
+  using the same save format.
+- The sky, the four enemy sheets and Mr Max are missing and use procedural
+  graphics. See [ASSET_CONTRACT](ASSET_CONTRACT.md) for drop-in paths and exact
+  frame registration. Existing art binaries were kept as supplied.
+- Local validation: `npm test` and one `npm run build` passed. Vite reported
+  its large-chunk advisory. A focused headless Chromium smoke on local Vite
+  verified rendering, the first road gap and one-way landing, hits on all three
+  enemy types, the midpoint save, live Continue, both boss attacks, rearming
+  after damage, five boss hits, Mr Max completion and checkpoint Restart.
+  The harness repositioned the player between encounters. Full-route pacing
+  and physical Android Chrome and iPhone Safari acceptance remain pending.

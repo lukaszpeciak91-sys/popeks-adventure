@@ -22,5 +22,4 @@ export const combat = {
   protectionTime: 1.4,
   recoilSpeed: 95,
   recoilHopSpeed: 85,
-  patrolSpeed: 52,
 };

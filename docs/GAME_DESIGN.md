@@ -20,7 +20,7 @@ Popek's Adventure is an original, humorous horizontal side-scrolling platformer 
 
 ## Story / content workshop (provisional)
 Goal: retrieve Mr. Max, pickled cucumbers and the legendary Tadzik Wódka for the final party. Extra artifacts and story details are open. Names/branding and final presentation remain subject to owner approval.
-Candidate environments: residential street to a shop (first introduction); rainy wicker thickets and river embankments; school-themed area; church-themed fantasy setting; snowy winter area. Level count, order, boss designs and enemy roster remain TBD. Use fictionalized humor; personal material stays out of the public repository unless approved.
+Candidate environments: rainy wicker thickets and river embankments; school-themed area; church-themed fantasy setting; snowy winter area. Level count and content after Chełmiec remain open. Use fictionalized humor; personal material stays out of the public repository unless approved.
 Candidate enemy patterns: patrol, hop, charge, fly, ranged attack. Prefer reuse of behavior with new original art rather than bespoke code for each creature.
 
 ## Open gameplay decisions
@@ -35,6 +35,19 @@ Candidate enemy patterns: patrol, hop, charge, fly, ranged attack. Prefer reuse 
 - One authored test level with flat ground, a few platforms/gaps, camera scroll, energy pickups, one basic mob, dumbbell projectile, player hurt/defeat and a finish/restart route. Use placeholders until approved exports are integrated.
 - Test touch and keyboard movement, jumping and attacking together, collision, damage, pickups, energy drain and pause/resume. Exact timing, pacing, touch layout and checkpoint rules remain open.
 - Fullscreen/rotate handling and durable local Continue are part of MVP, not post-release extras. No final level art, boss, mounts, transformation, bonus stage, nonlinear map or soundtrack required for the first test.
+
+## Chełmiec (Level 01)
+
+The [approved stage](LEVEL01-PR08.md) replaces the MVP test course. Popek starts
+outside his home and follows a road with gaps, low obstacles and optional
+upper pickups. Bounded walkers, periodic jumpers and low flyers appear in that
+order. The midpoint save offers a safe restart and a nearby dumbbell.
+
+Złomiara guards the approach to Groszek. The arena locks on entry and opens
+after five valid hits. The fight alternates a telegraphed landing with two
+shockwaves and a volley of three fireballs. A spare dumbbell reappears after
+weapon loss during the fight. Collecting Mr Max outside Groszek completes
+the stage. Traversal time, energy placement and boss pacing are provisional.
 
 ## Scope
 Must: responsive movement, jump, ranged combat, energy/pickups, finish/fail/restart, mobile controls, original art/audio and a complete short adventure.
