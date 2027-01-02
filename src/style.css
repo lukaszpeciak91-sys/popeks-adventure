@@ -260,7 +260,7 @@ input { width: 52%; accent-color: #e8ba72; }
 }
 
 [data-control] {
-  --control-size: clamp(44px, 12vmin, 66px);
+  --control-size: clamp(56px, 18vmin, 80px);
   width: var(--control-size);
   height: var(--control-size);
   padding: 0;
@@ -275,7 +275,7 @@ input { width: 52%; accent-color: #e8ba72; }
   text-transform: uppercase;
 }
 
-[data-control] svg { width: clamp(20px, 5vmin, 28px); }
+[data-control] svg { width: calc(var(--control-size) * 0.44); }
 
 .play-menu svg, [data-control] svg, [data-control] span {
   pointer-events: none;

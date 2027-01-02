@@ -128,3 +128,7 @@
   boss hits and HUD clearance, Resume and live Continue. The harness
   repositioned the player and stepped combat state for encounter checks.
 - Physical Android Chrome and iPhone Safari acceptance remains pending.
+- Mobile ergonomics follow-up: increased the square controls to 56–80 CSS px
+  and scaled their icons proportionally. Tests and build passed. Chromium
+  verified spacing at six landscape sizes down to 320 × 144, emulated
+  safe-area clearance, and simultaneous touch and cancellation.
