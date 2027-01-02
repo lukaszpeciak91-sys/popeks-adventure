@@ -25,7 +25,7 @@ Status legend: APPROVED = user explicitly accepted; WORKING = agreed direction o
 | D019 | APPROVED | Basic SFX generated in code; owner supplies music later. Stable asset folders and filenames; PNG starting format. |
 | D020 | WORKING | WAV initial music format; evaluate compressed delivery only if download size warrants it. PR01 uses versioned localStorage records for the level entry and separate settings. Future checkpoint granularity remains open. |
 | D021 | WORKING | Runtime asset contract and reserved slots in ASSET_CONTRACT. Exact hero frame dimensions, grid offset and padding remain OPEN. |
-| D022 | WORKING | Level 01 residential Chełmiec-inspired route to a shop; platforming-first layered environment, quieter backgrounds, original hybrid visual direction (concept C with B readability recommended, not locked). School, church, rainy riverside and winter candidates; branching and mount mechanics open. |
+| D022 | APPROVED | Level 01 follows an authored Chełmiec route from Popek’s house to Groszek with layered backgrounds, three basic enemy behaviors and the Złomiara encounter. Collecting Mr Max completes the stage. See [LEVEL01-PR08](LEVEL01-PR08.md). |
 | D023 | WORKING | Left thumb for directional controls and right thumb for actions; one patrol mob; checkpoint restart with stable identifiers. |
 | D024 | APPROVED | Four mobile controls (LEFT, RIGHT, JUMP, ATTACK) with manual movement and simultaneous multitouch actions. |
 | D025 | APPROVED | Start unarmed. Collect a dumbbell to unlock unlimited throwing. A hit while armed removes the weapon and grants temporary invulnerability. A hit while unarmed causes defeat. |
