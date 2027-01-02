@@ -9,12 +9,7 @@ const maxHealth = 5;
 export function createBoss(scene, events) {
   const boss = createEnemy(scene, 'zlomiara');
   const gate = scene.add.graphics().setDepth(2);
-  const health = scene.add.graphics().setDepth(6);
   const effects = scene.add.graphics().setDepth(5);
-  const label = scene.add.text(arena.left + 240, 26, 'ZŁOMIARA', {
-    fontFamily: 'monospace', fontSize: '13px', color: '#fff3d4', backgroundColor: '#293a48',
-    padding: { x: 5, y: 2 },
-  }).setOrigin(0.5).setDepth(6);
   const speech = scene.add.text(arena.left + 240, 68, '', {
     fontFamily: 'monospace', fontSize: '13px', color: '#fff3d4', align: 'center',
     backgroundColor: '#293a48', padding: { x: 8, y: 4 },
@@ -31,15 +26,6 @@ export function createBoss(scene, events) {
 
   function say(line) {
     speech.setText(line).setVisible(Boolean(line));
-  }
-
-  function drawHealth() {
-    health.clear();
-    if (!active) return;
-    health.fillStyle(0x293a48).fillRect(arena.left + 173, 38, 134, 11);
-    for (let i = 0; i < maxHealth; i++) {
-      health.fillStyle(i < hp ? 0xf3a360 : 0x5d6370).fillRect(arena.left + 176 + i * 26, 41, 24, 5);
-    }
   }
 
   function drawGates() {
@@ -101,10 +87,9 @@ export function createBoss(scene, events) {
       hazards.length = 0;
       effects.clear();
       begin('waiting', 0);
-      drawHealth();
+      events.bossHealth(null);
       drawGates();
       say('');
-      label.setVisible(false);
       boss.show(arena.bossX, roadY, facing, 'idle');
     },
     update(seconds, body, damageArea) {
@@ -113,8 +98,7 @@ export function createBoss(scene, events) {
         active = true;
         begin('intro', 2.1);
         say('Fszy fszy, tu się odbywa jakaś PALARNIA!!');
-        label.setVisible(true);
-        drawHealth();
+        events.bossHealth(hp);
         drawGates();
       }
 
@@ -180,10 +164,9 @@ export function createBoss(scene, events) {
         hazards.length = 0;
         effects.clear();
         say('');
-        label.setVisible(false);
         boss.show(arena.bossX, roadY, facing, 'defeat');
       }
-      drawHealth();
+      events.bossHealth(active ? hp : null);
       drawGates();
     },
   };

@@ -42,23 +42,47 @@
         </section>
         <section id="play" aria-label="Chełmiec" tabindex="-1" hidden>
           <div class="play-header">
-            <button data-menu>Menu</button>
             <div class="play-status">
-              <div><span id="energy-label">Energia</span>
-                <progress id="energy" max="100" value="100" aria-labelledby="energy-label"></progress>
+              <div class="hud-panel energy-panel">
+                <div class="hud-meter">
+                  <span id="energy-label">Energia</span>
+                  <progress id="energy" max="100" value="100" aria-labelledby="energy-label"></progress>
+                  <div class="hud-segments" aria-hidden="true"></div>
+                </div>
+                <div class="weapon-slot">
+                  <img id="weapon-icon" alt="" width="24" height="24">
+                  <span id="weapon" class="visually-hidden">Bez broni</span>
+                </div>
               </div>
-              <span id="weapon">Bez broni</span>
               <p id="save-status" class="status" role="status"></p>
             </div>
+            <div id="boss-hud" class="hud-panel hud-meter" hidden>
+              <span id="boss-label">ZŁOMIARA</span>
+              <progress id="boss-health" max="5" value="5" aria-labelledby="boss-label"></progress>
+              <div class="hud-segments" aria-hidden="true"></div>
+            </div>
+            <button class="play-menu" data-menu type="button" aria-label="Menu" title="Menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+            </button>
           </div>
           <div id="play-controls">
             <div class="control-group">
-              <button data-control="left" aria-label="W lewo">←</button>
-              <button data-control="right" aria-label="W prawo">→</button>
+              <button type="button" data-control="left" aria-label="W lewo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hud-arrow" transform="rotate(180 12 12)"/></svg>
+              </button>
+              <button type="button" data-control="right" aria-label="W prawo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path id="hud-arrow" d="M3 9h9V4l9 8-9 8v-5H3z"/></svg>
+              </button>
             </div>
             <div class="control-group">
-              <button data-control="jump">Skok</button>
-              <button data-control="attack">Atak</button>
+              <button type="button" data-control="jump">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hud-arrow" transform="rotate(-90 12 12)"/></svg>
+                <span>Skok</span>
+              </button>
+              <button type="button" data-control="attack">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4v5h6V5h4v2h3v10h-3v2h-4v-5H9v5H5v-2H2V7h3z"/></svg>
+                <span>Atak</span>
+              </button>
             </div>
           </div>
           <div id="play-paused" hidden>

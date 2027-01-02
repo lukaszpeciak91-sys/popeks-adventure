@@ -100,6 +100,7 @@ input { width: 52%; accent-color: #e8ba72; }
 .status:empty { display: none; }
 
 #play {
+  container-type: inline-size;
   position: absolute;
   inset: 0;
   touch-action: none;
@@ -120,45 +121,167 @@ input { width: 52%; accent-color: #e8ba72; }
 
 .play-header {
   top: 0.4rem;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  pointer-events: none;
 }
 
 .play-status {
+  grid-area: 1 / 1;
+  justify-self: start;
   min-width: 0;
-  padding: 0.25rem 0.4rem;
-  background: #101523df;
-  border: 1px solid #e8ba7290;
-  border-radius: 0.25rem;
-  font-family: ui-monospace, monospace;
-  font-size: clamp(0.65rem, 3vmin, 0.9rem);
 }
 
-#energy {
-  width: clamp(2.5rem, 16vmin, 6rem);
-  accent-color: #b9f4ad;
-  vertical-align: middle;
+.hud-panel, .play-menu, [data-control] {
+  border: 1px solid #b7a481;
+  border-radius: 4px;
+  background: #192536b8;
+  box-shadow: inset 0 1px #fff3d42e, inset 0 -2px #0e162a80;
 }
+
+.hud-panel {
+  padding: 3px 5px;
+  font: 750 10px/1 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.energy-panel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+}
+
+.hud-meter {
+  --segment-count: 12;
+  --fill: 100%;
+  --meter-color: #9cde69;
+  display: grid;
+  gap: 3px;
+  text-shadow: 0 1px #0e162a;
+}
+
+.hud-segments {
+  height: 7px;
+  background: #151d2b;
+  --segment-width: calc(100% / var(--segment-count));
+  mask-image: repeating-linear-gradient(
+    to right, transparent 0 1px, #000 1px calc(var(--segment-width) - 1px),
+    transparent calc(var(--segment-width) - 1px) var(--segment-width)
+  );
+}
+
+.hud-segments::before {
+  content: '';
+  display: block;
+  width: var(--fill);
+  height: 100%;
+  background: var(--meter-color);
+  box-shadow: inset 0 1px #fff3d473, inset 0 -2px #10152338;
+}
+
+.energy-panel .hud-segments { width: clamp(60px, 17cqw, 108px); }
+[data-energy="medium"] { --meter-color: #f3bf58; }
+[data-energy="low"] { --meter-color: #f5746b; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-energy="low"] .hud-segments::before { animation: low-energy 1.4s ease-in-out infinite alternate; }
+}
+
+@keyframes low-energy {
+  to { opacity: 0.7; }
+}
+
+.weapon-slot {
+  padding-left: 4px;
+  border-left: 1px solid #b7a48666;
+}
+
+#weapon-icon {
+  display: block;
+  image-rendering: pixelated;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+#weapon-icon.armed {
+  filter: none;
+  opacity: 1;
+}
+
+.visually-hidden, .hud-meter progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#save-status:not(:empty) {
+  margin-top: 3px;
+  padding: 3px 5px;
+  background: #101523df;
+}
+
+#boss-hud {
+  --segment-count: 5;
+  --meter-color: #f5746b;
+  grid-area: 1 / 2;
+  width: clamp(72px, 17cqw, 108px);
+  text-align: center;
+}
+
+@container (width < 340px) {
+  #boss-hud { grid-row: 2; }
+}
+
+.play-menu {
+  grid-area: 1 / 3;
+  justify-self: end;
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.play-menu svg { width: 18px; }
 
 #play-controls {
   bottom: 0.4rem;
   justify-content: space-between;
+  pointer-events: none;
 }
 
 .control-group {
   display: flex;
-  gap: clamp(0.35rem, 2vmin, 0.75rem);
+  gap: clamp(5px, 2vmin, 10px);
 }
 
 [data-control] {
-  min-width: clamp(44px, 13vmin, 66px);
-  min-height: clamp(44px, 13vmin, 68px);
-  padding-inline: clamp(0.25rem, 2vmin, 0.9rem);
-  font-size: clamp(0.65rem, 2.8vmin, 1rem);
-  background: #202b42df;
+  --control-size: clamp(56px, 18vmin, 80px);
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  font-size: clamp(9px, 2.5vmin, 12px);
+  line-height: 1;
+  pointer-events: auto;
   touch-action: none;
   text-transform: uppercase;
 }
+
+[data-control] svg { width: calc(var(--control-size) * 0.44); }
+
+.play-menu svg, [data-control] svg, [data-control] span {
+  pointer-events: none;
+}
+
+.play-menu svg, [data-control] svg { fill: currentColor; }
 
 #play-paused, #play-terminal {
   position: absolute;
@@ -234,10 +357,6 @@ button:enabled:active, [data-control].held {
 
 #fullscreen[aria-pressed="true"] {
   background: #544369;
-}
-
-[data-control="left"], [data-control="right"] {
-  font-size: clamp(1.4rem, 6vmin, 2rem);
 }
 
 #new-game-confirmation {

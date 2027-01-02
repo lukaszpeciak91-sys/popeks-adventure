@@ -113,3 +113,22 @@
   after damage, five boss hits, Mr Max completion and checkpoint Restart.
   The harness repositioned the player between encounters. Full-route pacing
   and physical Android Chrome and iPhone Safari acceptance remain pending.
+
+## PR09 — HUD Polish / Retro Arcade
+
+- The HTML HUD uses 12 energy segments, the existing dumbbell for weapon
+  status, and a compact Menu button. Equal square controls share an inline
+  SVG arrow silhouette and retain independent pointer handling.
+- Złomiara's five health segments use the live encounter state and replace
+  the world-rendered health display.
+- Local validation: `npm test` and `npm run build` passed. Vite reported its
+  existing large-chunk advisory. A focused Chromium smoke verified control
+  geometry at four landscape sizes, simultaneous touch and cancellation,
+  keyboard held feedback, energy thresholds, weapon pickup and loss, all five
+  boss hits and HUD clearance, Resume and live Continue. The harness
+  repositioned the player and stepped combat state for encounter checks.
+- Physical Android Chrome and iPhone Safari acceptance remains pending.
+- Mobile ergonomics follow-up: increased the square controls to 56–80 CSS px
+  and scaled their icons proportionally. Tests and build passed. Chromium
+  verified spacing at six landscape sizes down to 320 × 144, emulated
+  safe-area clearance, and simultaneous touch and cancellation.
