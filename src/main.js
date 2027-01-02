@@ -1,5 +1,6 @@
 import './style.css';
 import { levelEntry } from './config.js';
+import { assetUrl } from './assets.js';
 import { createAudio } from './audio.js';
 import { observeLifecycle, toggleFullscreen } from './lifecycle.js';
 import { createStorage } from './storage.js';
@@ -33,6 +34,11 @@ const restart = byId('restart');
 const saveStatus = byId('save-status');
 const energy = byId('energy');
 const weapon = byId('weapon');
+const weaponIcon = byId('weapon-icon');
+weaponIcon.src = assetUrl('projectile-dumbbell');
+const bossHud = byId('boss-hud');
+const bossHealth = byId('boss-health');
+let bossPresent = false;
 let playing = false;
 let active = false;
 let interrupted = false;
@@ -51,7 +57,17 @@ const world = createWorld(byId('world'), controls, {
   },
   status(percent, armed) {
     energy.value = percent;
-    weapon.textContent = armed ? 'Uzbrojony' : 'Bez broni';
+    energy.parentElement.style.setProperty('--fill', `${percent}%`);
+    energy.parentElement.dataset.energy = percent > 50 ? 'high' : percent > 20 ? 'medium' : 'low';
+    weaponIcon.classList.toggle('armed', armed);
+    const weaponText = armed ? 'Uzbrojony' : 'Bez broni';
+    if (weapon.textContent !== weaponText) weapon.textContent = weaponText;
+  },
+  bossHealth(hp) {
+    bossPresent = hp !== null;
+    bossHealth.value = hp ?? 0;
+    bossHud.style.setProperty('--fill', `${bossHealth.position * 100}%`);
+    bossHud.hidden = !bossPresent || byId('play-controls').hidden;
   },
   checkpoint(id) {
     checkpoint = id;
@@ -71,6 +87,7 @@ function syncPlay() {
   const running = playing && active && !interrupted && run === 'live';
   controls.setEnabled(running);
   byId('play-controls').hidden = !running;
+  bossHud.hidden = !running || !bossPresent;
   paused.hidden = !playing || !interrupted || run !== 'live';
   terminalPanel.hidden = !playing || run !== 'terminal';
   resume.disabled = !active;
